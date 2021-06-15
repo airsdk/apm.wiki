@@ -20,14 +20,17 @@ A file(s) containing information about the project.
 ```json
 {
     "id": "com.application.id",
-    "name": "Example Application Prpject File",
+    "name": "Example Application Project File",
     "version": "1.0",
     "configuration": {
-        "packageParam": "12345678",
+        "packageParam": "12345678"
     },
     "dependencies": [
-        "com.package.example:1.0",
-        "com.package.another:1.5",
+        "com.package.example:1.0.0",
+        { 
+            "id": "com.package.another", 
+            "version": "3.1.0"
+        }
     ],
     "repositories": [
         { 
@@ -42,7 +45,7 @@ A file(s) containing information about the project.
 This file will be created by 
 
 ```
-apm create
+apm init
 ```
 
 

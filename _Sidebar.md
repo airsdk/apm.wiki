@@ -11,9 +11,21 @@ Background
 
 Client 
 
+- [[Installation|Installation]]
 - [[Usage|Usage]]
+  - [[General|Usage#general]]
+    - [[version|Usage#version]]
+    - [[help|Usage#help]]
+  - [[Project|Usage#project]]
+    - [[init|Usage#initialise]]
+    - [[project config|Usage#configuration]]
+  - Packages
+    
+  - AIR SDK
+
   - [[Generate App Descriptor|GenerateAppDescriptor]]
 - [[Development|Development]]
+
 
 
 ---

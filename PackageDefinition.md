@@ -29,16 +29,16 @@ A file(s) containing information about the library.
     "name": "Example package definition",
     "url": "https://example.com/package/",
     "description": "An example of a package definition",
-    "version":"1.0",
+    "version":"1.0.0",
     "type": "swc",
     "dependencies": [
         { 
             "id": "com.package.dependency.a", 
-            "version": "2.4"
+            "version": "2.4.0"
         },
         { 
             "id": "com.package.dependency.b", 
-            "version": "3.1"
+            "version": "3.1.0"
         }
     ],
     "configuration": [
