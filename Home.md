@@ -7,6 +7,7 @@
 
 The AIR Package Manager allows management of AIR libraries and extensions and assists in creation of the application descriptor. 
 
+We are taking the approach of using **convention-over-configuration** with this tool. 
 
 It is comprised of a repository server and a command line client.
 
