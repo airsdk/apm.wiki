@@ -49,7 +49,7 @@ A file(s) containing information about the library.
 
 `package.json`:
 
-```json
+```json title="package.json"
 {
     "id": "com.package.example",
     "name": "Example package definition",
@@ -81,48 +81,3 @@ A file(s) containing information about the library.
     "sourceUrl": "https://example.com/package/swc/v1.0/com.package.example.zip"
 }
 ```
-
-
-## Creating a package
-
-To create a package use the `create` command to construct a basic template:
-
-```
-apm create
-```
-
-You can specify a subdirectory to be used to keep content in a subdirectory if required:
-
-```
-apm create packageFolder
-```
-
-This will ask a few questions (package name, identifier, version etc) and will create something similar to the following structure populated with the data:
-
-```
-|____package.json
-|____README.md
-|____ane
-|____lib
-|____src
-```
-
-
-
-## Building a package
-
-Once you have completed placing your content in the structure you can use the `build` command to construct the package zip.
-
-```
-apm build 
-```
-
-(or use the folder name if you have if in a subdirectory `apm build packageFolder`)
-
-This will verify the content and then construct a zip file which you can publish.
-
-
-
-## Publishing 
-
-TODO

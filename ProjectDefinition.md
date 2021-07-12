@@ -17,7 +17,7 @@ A file(s) containing information about the project.
 
 `project.apm`:
 
-```json
+```json title="project.apm"
 {
     "id": "com.application.id",
     "name": "Example Application Project File",

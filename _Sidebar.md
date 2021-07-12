@@ -20,14 +20,15 @@ Client
     - [[init|Usage#initialise]]
     - [[project config|Usage#configuration]]
   
-  - [[Packages|Usage#package]]
+  - [[Packages|Usage#packages]]
     
   - [[AIR SDK|Usage#air-sdk]]
 
   - [[Generate App Descriptor|GenerateAppDescriptor]]
+
+  - [[Creating Packages|CreatingPackages]]
+
 - [[Development|Development]]
-
-
 
 
 ---
