@@ -1,0 +1,342 @@
+
+## Projects and Packages
+
+The following details how to use `apm` to initialise a project and install packages.  
+
+
+### Project  
+
+#### Initialise 
+
+A new project definition file can be created by using the `init` command:
+
+```shell
+apm init
+```
+
+This will run through a series of questions to setup a basic `project.apm` file. This file is referred to as the "Project Definition File" and represents the configuration of your application including all the requested package dependencies. All the commands in the section reference the project definition file in the current directory in order to operate. You should run this in the root of your application code, generally we consider this to be alongside your `src` directory where the source code for your application is. 
+
+Example:
+
+```shell
+$ apm init
+Creating new project definition file
+Application Identifier [com.my.app]: com.apm.test
+Application Name [My Application]: APM Test
+Application Consts [1.0.0]:
+```
+
+Creates a project definition file, eg:
+
+```json 
+{
+    "name": "APM Test",
+    "id": "com.apm.test",
+    "version": "1.0.0",
+    "repositories": [],
+    "configuration": {},
+    "dependencies": []
+}
+```
+
+#### Configuration
+
+This command allows you to set / get parameters that are used for extensions when generating your application descriptor. 
+
+Set: 
+
+```shell
+apm project config set <param> <value>
+```
+
+Get:
+
+```shell
+apm project config get <param>
+```
+
+- `<param>` is the name of the parameter to set/get;
+- `<value>` is the new value for the parameter;
+
+
+For example: 
+
+```shell
+$ apm project config set FACEBOOK_APP_ID 1234567890
+```
+
+Adds the configuration value to your `project.apm`
+
+```json
+{
+    "configuration": {
+        "FACEBOOK_APP_ID": "1234567890"
+    },
+    "name": "APM Test",
+    "id": "com.apm.test",
+    "version": "1.0.0",
+    "dependencies": [],
+    "repositories": []
+}
+```
+
+You will find that when packages are installed some default values may be inserted into the configuration object. You may have to edit these to reflect your particular requirements or settings.
+
+
+Additionally calling `apm project config` will list out all the current configuration parameters and their current values.
+
+
+
+### Packages
+
+Packages are containers for AIR libraries, such as `swc`'s, `ane`'s and packaged source code. All these commands require a project definition file in the current directory. 
+
+
+#### List 
+
+Lists the installed packages in the current project.
+
+```shell
+apm list 
+```
+
+This command references the current project definition and lists out the currently installed packages and versions 
+
+```
+$ apm list
+APM Test@1.0.0 /path/to/app
+├──com.distriqt.IDFA@5.0.29
+└──com.distriqt.SystemGestures@1.0.18
+```
+
+
+
+#### Search 
+
+This command connects with the APM repository and performs a search for the specified keyword.
+
+```shell
+apm search <query>
+```
+
+For example:
+
+```
+$ apm search idfa
+✓ Search complete
+found [1] matching package(s) for search 'idfa'
+└──com.distriqt.IDFA@5.0.29   The IDFA extension gives you simple access to the advertising identifiers on Android and iOS
+```
+
+
+
+#### View  
+
+Once you have identified a package you can get additional details on the package through the `view` command. 
+
+```shell 
+apm view <package_identifier>
+```
+
+This prints the description, tags and available versions of the package. 
+
+For example:
+
+```
+$ apm view com.distriqt.IDFA
+com.distriqt.IDFA@5.0.29   The IDFA extension gives you simple access to the advertising identifiers on Android and iOS.
+tags
+└── [ advertising android app-tracking-transparency identifier idfa ios  ]
+versions
+├──5.0.29 : 2021-06-15T02:57:51.767Z
+└──5.0.28 : 2021-05-15T02:57:51.767Z
+```
+
+
+
+
+#### Install 
+
+You can now install a package by using the `install` command:
+
+```shell
+apm install <package_identifier> 
+```
+
+This will trigger a series of processes that will download and install the latest version of the package, along with required dependencies. If you have any other installed packages the process will also attempt to resolve any conflicts between dependencies automatically selecting a version to install (if possible).  There will be times when this process will fail, you may need to update existing packages before continuing. 
+
+Packages will be downloaded into an `apm_packages` directory. This is like a local cache and working directory for the package manager. We suggest adding this directory to your `.gitignore` file 
+(or similar).
+
+As a last step in this process the packages will be extracted and "deployed". Deploying means extracting the library from the package and making available in a location for your application code. The exact deployment locations are dependent on the type of package and will be discussed more later.
+
+For example, the following installs the `com.distriqt.IDFA` extension and you can see the `androidx.core` and `com.distriqt.Core` extensions being installed automatically:
+
+```
+$ apm install com.distriqt.IDFA
+com.distriqt.IDFA@5.0.29
+androidx.core@1.5.0
+com.distriqt.Core@6.4.1
+Installing package : androidx.core@1.5.0
+✓ downloaded
+✓ extracted
+Installed package : androidx.core@1.5.0
+Installing package : com.distriqt.IDFA@5.0.29
+✓ downloaded
+✓ extracted
+Installed package : com.distriqt.IDFA@5.0.29
+Installing package : com.distriqt.Core@6.4.1
+✓ downloaded
+✓ extracted
+Installed package : com.distriqt.Core@6.4.1
+✓ Deployed: androidx.core@1.5.0
+✓ Deployed: com.distriqt.IDFA@5.0.29
+✓ Deployed: com.distriqt.Core@6.4.1
+```
+
+If you wish to install a specific version of a package you can do so with an optional parameter:
+
+```shell
+apm install <package_identifier> <version>
+```
+
+For example: 
+
+```
+$ apm install com.distriqt.IDFA 5.0.28
+```
+
+The default is to install the latest version, and is the equivalent to: 
+
+```
+$ apm install com.distriqt.IDFA latest
+```
+
+
+
+#### Uninstall
+
+You may wish to uninstall a package at some point. To do this use the `uninstall` command:
+
+```shell
+apm uninstall <package_identifier>
+```
+
+This process will go through and identify any dependencies (that aren't used by other packages) and uninstall them as well. It will remove any files in the `apm_packages` directory associated with the package and remove any files that have been deployed.
+
+For example:
+
+```
+$ apm uninstall com.distriqt.IDFA
+Uninstall package : com.distriqt.IDFA
+✓ Removed package : com.distriqt.IDFA
+Uninstall package : androidx.core
+✓ Removed package : androidx.core
+Uninstall package : com.distriqt.Core
+✓ Removed package : com.distriqt.Core
+```
+
+If one of these dependencies was required by another extension then we'd see something like the following:
+
+```
+$ apm uninstall com.distriqt.IDFA
+Uninstall package : com.distriqt.IDFA
+✓ Removed package : com.distriqt.IDFA
+Uninstall package : androidx.core
+✓ Removed package : androidx.core
+Uninstall package : com.distriqt.Core
+com.distriqt.Core :: Required by another package - skipping uninstall
+```
+
+
+
+#### Update 
+
+You will likely want to update the packages you have installed at some point. This process does several things, firstly it will go through your installed packages and determine if there is a more recent version available in the repository. If there is then the existing version will be removed and the new version installed. This is similar to calling `uninstall <package>` then `install <package> latest` but with some added advantages that all packages are done simulataneously. 
+
+For example if we had v5.0.28 of the IDFA package and the latest version of the SystemGestures package as seen in the project definition:
+
+```json
+{
+    "identifier": "com.apm.test",
+    "name": "APM Test",
+    "version": "1.0.0",
+    "dependencies": [
+        {
+            "version": "1.0.18",
+            "id": "com.distriqt.SystemGestures"
+        },
+        {
+            "version": "5.0.28",
+            "id": "com.distriqt.IDFA"
+        }
+    ],
+    "configuration": {
+    },
+    "repositories": []
+}
+```
+
+Then run the update command:
+
+```
+$ apm update
+com.distriqt.IDFA@5.0.29
+Uninstall package : com.distriqt.IDFA
+✓ Removed package : com.distriqt.IDFA
+Uninstall package : androidx.core
+✓ Removed package : androidx.core
+Uninstall package : com.distriqt.Core
+com.distriqt.Core :: Required by another package - skipping uninstall
+com.distriqt.SystemGestures@1.0.18
+androidx.core@1.5.0
+com.distriqt.Core@6.4.1
+com.distriqt.Core@6.3.23
+✓ removed com.distriqt.Core@6.3.23
+Installing package : com.distriqt.SystemGestures@1.0.18
+✓ Package already downloaded
+✓ extracted
+Installed package : com.distriqt.SystemGestures@1.0.18
+Installing package : com.distriqt.Core@6.4.1
+✓ downloaded
+✓ extracted
+Installed package : com.distriqt.Core@6.4.1
+Installing package : com.distriqt.IDFA@5.0.29
+✓ downloaded
+✓ extracted
+Installed package : com.distriqt.IDFA@5.0.29
+Installing package : androidx.core@1.5.0
+✓ downloaded
+✓ extracted
+Installed package : androidx.core@1.5.0
+✓ Deployed: com.distriqt.SystemGestures@1.0.18
+✓ Deployed: com.distriqt.Core@6.4.1
+✓ Deployed: com.distriqt.IDFA@5.0.29
+✓ Deployed: androidx.core@1.5.0
+```
+
+During this process you will see the output identifying a newer version of IDFA and then uninstalling the existing version. It then proceeds to install the newer versions and resolves some conflicts with the Core extension, choosing v6.4.1 over the existing v6.3.23.
+
+Afterwards you will find the project definition file has been updated to include these versions of the packages:
+
+```json
+{
+    "identifier": "com.apm.test",
+    "name": "APM Test",
+    "version": "1.0.0",
+    "dependencies": [
+        {
+            "version": "1.0.18",
+            "id": "com.distriqt.SystemGestures"
+        },
+        {
+            "version": "5.0.29",
+            "id": "com.distriqt.IDFA"
+        }
+    ],
+    "configuration": {
+    },
+    "repositories": []
+}
+```
+

@@ -75,9 +75,10 @@ A file(s) containing information about the library.
         "requiredParam:required",
         {
             "name": "paramName",
-            "required": "true"
+            "required": "true",
+            "defaultValue": "someValue"
         }
     ],
-    "sourceUrl": "https://example.com/package/swc/v1.0/com.package.example.zip"
+    "sourceUrl": "https://example.com/package/swc/v1.0/com.package.example.airpackage"
 }
 ```

@@ -1,7 +1,7 @@
 
 # Package Repository
 
-The package repository will be an online source of all the available package definitions and potentially the actual packages.
+The package repository is an online source of all the available package definitions. It is not currently a store for packages and these should be hosted elsewhere. The currently suggested method is to use github releases and add your air package as a release asset.
 
 We have created a dedicated repository for the development of the package repository. 
 

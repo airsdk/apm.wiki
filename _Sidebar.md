@@ -13,20 +13,30 @@ Client
 
 - [[Installation|Installation]]
 - [[Usage|Usage]]
+
   - [[General|Usage#general]]
     - [[version|Usage#version]]
     - [[help|Usage#help]]
-  - [[Project|Usage#project]]
-    - [[init|Usage#initialise]]
-    - [[project config|Usage#configuration]]
+
+  - [[Project|Usage-ProjectsAndPackages#project]]
+    - [[init|Usage-ProjectsAndPackages#initialise]]
+    - [[project config|Usage-ProjectsAndPackages#configuration]]
   
-  - [[Packages|Usage#packages]]
+  - [[Packages|Usage-ProjectsAndPackages#packages]]
+    - [[list|Usage-ProjectsAndPackages#list]]
+    - [[search|Usage-ProjectsAndPackages#search]]
+    - [[view|Usage-ProjectsAndPackages#view]]
+    - [[install|Usage-ProjectsAndPackages#install]]
+    - [[uninstall|Usage-ProjectsAndPackages#uninstall]]
     
-  - [[AIR SDK|Usage#air-sdk]]
+  - [[AIR SDK|Usage-AIRSDK]]
+    - [[list|Usage-AIRSDK#list]]
+    - [[information|Usage-AIRSDK#information]]
+    - [[install|Usage-AIRSDK#install]]
+
+  - [[Creating Packages|Usage-CreatingPackages]]
 
   - [[Generate App Descriptor|GenerateAppDescriptor]]
-
-  - [[Creating Packages|CreatingPackages]]
 
 - [[Development|Development]]
 

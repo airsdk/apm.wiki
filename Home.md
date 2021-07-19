@@ -15,7 +15,7 @@ It is comprised of a repository server and a command line client.
 The goals of `apm` are to:
 
 - be command line tool for macOS and Windows;
-- read from a repository of packages (ANEs and SWCs);
+- read from a repository of packages (containing ANEs and SWCs);
 - install (download) packages and dependencies;
 - update packages and dependencies;
 - assist in the creation of the application descriptor (particularly on iOS / Android to merge android manifest additions and iOS info additions / entitlements );
