@@ -37,7 +37,7 @@ Client
 
   - [[Creating Packages|Usage-CreatingPackages]]
 
-  - [[Generate App Descriptor|GenerateAppDescriptor]]
+  - [[Generate App Descriptor|Usage-GenerateAppDescriptor]]
 
 - [[Development|Development]]
 
