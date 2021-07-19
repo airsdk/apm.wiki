@@ -97,3 +97,22 @@ lists available AIR SDK versions
 apm airsdk list          lists available AIR SDK versions
 ```
 
+
+
+#### Config
+
+The config command controls global configuration parameters that are used across all usages of apm. These values are stored in a user configuration file in a `.apm_config` file in the user's home directory.
+
+There are limited options you can set using this command, for example setting your user authentication details for publishing and your github token for accessing private packages. 
+
+```shell 
+apm config set github_token ghp_XXXXXXXXXXXXXXXXXXXXXXXXXXXX
+```
+
+You can print the current value using get:
+
+```shell 
+apm config get github_token
+```
+
+
