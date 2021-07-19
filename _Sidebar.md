@@ -17,6 +17,7 @@ Client
   - [[General|Usage#general]]
     - [[version|Usage#version]]
     - [[help|Usage#help]]
+    - [[config|Usage#config]]
 
   - [[Project|Usage-ProjectsAndPackages#project]]
     - [[init|Usage-ProjectsAndPackages#initialise]]
