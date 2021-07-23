@@ -12,6 +12,8 @@ Background
 Client 
 
 - [[Installation|Installation]]
+- [[Quick Start|Quick Start]]
+
 - [[Usage|Usage]]
 
   - [[General|Usage#general]]
@@ -39,13 +41,15 @@ Client
 
   - [[Generate App Descriptor|Usage-GenerateAppDescriptor]]
 
-- [[Development|Development]]
-
 
 ---
 
-Reference
+Development
 
-- [[Project Definition|ProjectDefinition]]
-- [[Package Definition|PackageDefinition]]
-- [[Package Repository|PackageRepository]]
+- [[Development|Development]]
+
+- Reference
+
+  - [[Project Definition|ProjectDefinition]]
+  - [[Package Definition|PackageDefinition]]
+  - [[Package Repository|PackageRepository]]
