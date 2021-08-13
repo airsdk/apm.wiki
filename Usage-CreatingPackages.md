@@ -18,19 +18,19 @@ apm create packageFolder
 This will ask a few questions (package name, identifier, version etc) and will create something similar to the following structure populated with the data:
 
 ```
-|____package.json
-|____README.md
-|____ane
-|____lib
-|____src
-|____assets
+|____ package.json
+|____ README.md
+|____ ane
+|____ swc
+|____ src
+|____ assets
 ```
 
 
 
 ### Setting properties
 
-Open up the `package.json` file in a text editor. It's important that you set the following properties:
+Open up the `package.json` file in a text editor. It is important that you set the following properties:
 
 - `identifier`: The identifier for the package;
 - `name`: The name of the package;
@@ -43,16 +43,61 @@ Open up the `package.json` file in a text editor. It's important that you set th
 The source url can be any location you specify. We suggest using github releases and adding this package zip as a release asset. The url would then be of the form:
 
 ```
-https://github.com/ORGANISATION/REPOSITORY/releases/download/VERSION/IDENTIFIER_VERSION.zip
+https://github.com/ORGANISATION/REPOSITORY/releases/download/VERSION/IDENTIFIER_VERSION.airpackage
 ```
 
 For example, for distriqt's Core ANE version 6.4.1: 
 
 ```
-https://github.com/distriqt/ANE-Core/releases/download/v6.4.001/com.distriqt.Core_6.4.1.zip
+https://github.com/distriqt/ANE-Core/releases/download/v6.4.001/com.distriqt.Core_6.4.1.airpackage
 ```
 
 This allows you to publish your packages alongside your package code.
+
+
+### Identifier
+
+The identifier should start with a reversed Internet domain name and end with the title of the package. For ANE's we suggest using the same identifier as the extension id. The rules here are similar to a java package name.
+
+- You can use alpha numeric characters, the period character and the underscore character;
+- Do not start a word with a number (eg `com.a123.test` is valid, but `com.123a.test` should be avoided);
+- Do not use a hyphen or other special characters (except for variants as below);
+
+
+Examples:
+
+- `com.distriqt.Adverts`
+- `starling`
+- `google.gson`
+- `androidx.core`
+
+
+
+#### Variants
+
+You may have multiple variants of your package each which have the same API but differ in some way. For example, you may provide your package as a SWC and as source code. These would be 2 variants of the same library.
+
+You indicate a variant by adding a hyphen `-` followed by the variant name. For example, `com.example.package` is a main package identifier and `com.example.package-variant` is a variant.
+
+If we use starling as an example, the main Starling package is a swc package with the identifier `starling`, but there is also a source version available with the identifier `starling-source`. This is a variant of the package. 
+
+These packages will conflict, so only one will be installed for the user. Generally the default `starling` package will be used in dependency cases, unless the user specifically installs the `starling-source` package for their project.
+
+Notes:
+- only one variant of a package can be installed at a time in a project;
+- if the user specifically installs a version, then other versions installed as dependencies will be removed;
+
+
+Examples:
+
+- Adverts
+  - `com.distriqt.Adverts` - contains the Admob implementation; 
+  - `com.distriqt.Adverts-huawei` - contains the Huawei Ads implementation; 
+
+- Starling
+  - `starling` - contains the starling swc library;
+  - `starling-source` - contains the starling source;
+
 
 
 
@@ -136,6 +181,62 @@ You specify tags as an array of strings in the package json file, for example:
 
 
 
+### License
+
+**Optional**
+
+You can specify a license associated with this extension and whether the access to the extension requires some private authentication or purchase.
+
+For example you can specify a public MIT license via something like: 
+
+```json
+"purchaseUrl": "",
+"license": {
+    "type": "MIT",
+    "url": "https://opensource.org/licenses/MIT",
+    "public": true
+},
+```
+
+This means the package is publicly available and requires no authentication and is governed by the MIT license as linked in the `url`.
+
+The `purchaseUrl` is a property that you can set which will be made available for private packages. 
+
+
+```json
+"purchaseUrl": "https://airnativeextensions.com/extension/com.distriqt.Application",
+"license": {
+    "type": "airnativeextensions",
+    "url": "https://airnativeextensions.com/license",
+    "public": false
+},
+```
+
+In this case the package is marked as private and requires authentication. The details of the license are available at the `url` and the `purchaseUrl` will be presented to the user to obtain a license in certain circumstances. 
+
+
+
+### Assets
+
+You can add assets to a directory named `assets`. These are static assets that a user should add into their project, such as text files or images. Generally we advise against using this mechanism but there are times when it is required.  
+
+These are often platform specific so the assets folder should contain sub-folders for each of the required platforms, eg for iOS and Android:
+
+```
+assets 
+|____ common
+  |____ some_required_file_for_all_platforms.ext
+|____ ios
+  |____ some_ios_required_file.ext
+|____ android
+  |____ some_android_required_file.ext
+```
+
+The assets folder will be deployed into the user's application directory and the user is instructed to add these directories to their builds in the IDE usage documentation.
+
+
+
+
 ## Building a package
 
 Building is the process of constructing a package of your content. 
@@ -215,11 +316,74 @@ Publishing package: com.distriqt.IDFA_5.0.29.airpackage
 In order to publish to the AIR package repository you will need a publisher token. Publisher tokens are placed in your user `.apm_config` file when you call the following:
 
 
-```
+```shell
 apm config set publisher_token XXXXXXXX
 ```
 
 
 Currently these can only be issued directly. Please contact us if you wish to publish a package.
 
+
+
+
+
+
+## Example 
+
+The following process illustrates the basic process to create a package. We will leave most options as the defaults.
+
+
+1. Create your package in a directory `PACKAGE_NAME` (this is just a directory name we are using for organisational purposes):
+
+```
+apm create PACKAGE_NAME
+```
+
+- Set your package name and identifier, eg `com.example.package`
+- Set the type to match your package type (`swc` / `src` / `ane`)
+- Set the version, eg `1.0.0`
+
+
+2. Copy your library to the appropriate directory eg `library.swc` copy to `PACKAGE_NAME/swc/library.swc`
+
+
+3. Edit `README.md` to describe your package
+
+
+4. Edit `package.json` setting the url where you plan to upload the file to. We suggest using github releases:
+
+```
+https://github.com/ORGANISATION/REPOSITORY/releases/download/VERSION/com.example.package_1.0.0.airpackage
+```
+
+eg 
+
+```
+https://github.com/distriqt/example-package/releases/download/v1.0.0/com.example.package_1.0.0.airpackage
+```
+
+
+5. Build your `airpackage`:
+
+```
+apm build PACKAGE_NAME
+```
+
+- This will create the package eg: `com.example.package_1.0.0.airpackage`
+
+
+6. Upload to your url, if you are using github releases we suggest the following : 
+
+- Create a new release: "https://github.com/ORGANISATION/REPOSITORY/releases/new"
+- Name the new release the same as your `VERSION`, eg: `v1.0.0`
+- Add the `airpackage` file as a release asset binary
+
+> Note: You can use the [github client](https://github.com/cli/cli) to easily create and upload assets, we use this tool to automate releases and package uploads. It is a super useful tool for anyone using github and highly recommended.
+
+
+7. Publish the `airpackage` to the repository, eg:
+
+```
+apm publish com.example.package_1.0.0.airpackage
+```
 

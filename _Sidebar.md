@@ -20,6 +20,8 @@ Client
     - [[version|Usage#version]]
     - [[help|Usage#help]]
     - [[config|Usage#config]]
+    
+  - [[Authentication|Usage#authentication]]
 
   - [[Project|Usage-ProjectsAndPackages#project]]
     - [[init|Usage-ProjectsAndPackages#initialise]]
@@ -38,6 +40,10 @@ Client
     - [[install|Usage-AIRSDK#install]]
 
   - [[Creating Packages|Usage-CreatingPackages]]
+    - [[Creating|Usage-CreatingPackages#creating-a-package]]
+    - [[Building|Usage-CreatingPackages#building-a-package]]
+    - [[Publishing|Usage-CreatingPackages#publishing]]
+    - [[Example|Usage-CreatingPackages#example]]
 
   - [[Generate App Descriptor|Usage-GenerateAppDescriptor]]
 

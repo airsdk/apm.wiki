@@ -116,3 +116,22 @@ apm config get github_token
 ```
 
 
+
+
+
+## Authentication 
+
+We can use your github personal access token in order to access private repositories in github. This allows you to access any packages that require authentication via github, such as the [packages provided by distriqt](https://airnativeextensions.com). Personal access tokens are used in place of a password with the command line and allows APM to download private packages.
+
+In order to set your access token, firstly create an access token. Follow this [guide from github](https://docs.github.com/en/github/authenticating-to-github/keeping-your-account-and-data-secure/creating-a-personal-access-token). Once complete copy the token which will be of the format `ghp_XXXXXXXXXXXXXXXXXXXXXXXXXXXX` and set it in your client config:
+
+
+```shell
+apm config set github_token ghp_XXXXXXXXXXXXXXXXXXXXXXXXXXXX
+```
+
+Once set apm will be able to access all the private packages your github user has access to.  
+
+
+
+
