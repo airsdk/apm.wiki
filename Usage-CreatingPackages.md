@@ -1,7 +1,4 @@
-
-
-
-## Creating a package
+# Creating a package
 
 To create a package use the `create` command to construct a basic template:
 
@@ -24,11 +21,10 @@ This will ask a few questions (package name, identifier, version etc) and will c
 |____ swc
 |____ src
 |____ assets
+|____ platforms
 ```
 
-
-
-### Setting properties
+## Setting properties
 
 Open up the `package.json` file in a text editor. It is important that you set the following properties:
 
@@ -39,14 +35,13 @@ Open up the `package.json` file in a text editor. It is important that you set t
 - `version`: SemVer version for this version of the package;
 - `sourceUrl`: A url for downloading this version of the package,
 
-
 The source url can be any location you specify. We suggest using github releases and adding this package zip as a release asset. The url would then be of the form:
 
 ```
 https://github.com/ORGANISATION/REPOSITORY/releases/download/VERSION/IDENTIFIER_VERSION.airpackage
 ```
 
-For example, for distriqt's Core ANE version 6.4.1: 
+For example, for distriqt's Core ANE version 6.4.1:
 
 ```
 https://github.com/distriqt/ANE-Core/releases/download/v6.4.001/com.distriqt.Core_6.4.1.airpackage
@@ -54,15 +49,13 @@ https://github.com/distriqt/ANE-Core/releases/download/v6.4.001/com.distriqt.Cor
 
 This allows you to publish your packages alongside your package code.
 
-
-### Identifier
+## Identifier
 
 The identifier should start with a reversed Internet domain name and end with the title of the package. For ANE's we suggest using the same identifier as the extension id. The rules here are similar to a java package name.
 
 - You can use alpha numeric characters, the period character and the underscore character;
 - Do not start a word with a number (eg `com.a123.test` is valid, but `com.123a.test` should be avoided);
 - Do not use a hyphen or other special characters (except for variants as below);
-
 
 Examples:
 
@@ -71,43 +64,39 @@ Examples:
 - `google.gson`
 - `androidx.core`
 
-
-
-#### Variants
+### Variants
 
 You may have multiple variants of your package each which have the same API but differ in some way. For example, you may provide your package as a SWC and as source code. These would be 2 variants of the same library.
 
 You indicate a variant by adding a hyphen `-` followed by the variant name. For example, `com.example.package` is a main package identifier and `com.example.package-variant` is a variant.
 
-If we use starling as an example, the main Starling package is a swc package with the identifier `starling`, but there is also a source version available with the identifier `starling-source`. This is a variant of the package. 
+If we use starling as an example, the main Starling package is a swc package with the identifier `starling`, but there is also a source version available with the identifier `starling-source`. This is a variant of the package.
 
 These packages will conflict, so only one will be installed for the user. Generally the default `starling` package will be used in dependency cases, unless the user specifically installs the `starling-source` package for their project.
 
 Notes:
+
 - only one variant of a package can be installed at a time in a project;
 - if the user specifically installs a version, then other versions installed as dependencies will be removed;
-
 
 Examples:
 
 - Adverts
-  - `com.distriqt.Adverts` - contains the Admob implementation; 
-  - `com.distriqt.Adverts-huawei` - contains the Huawei Ads implementation; 
+
+  - `com.distriqt.Adverts` - contains the Admob implementation;
+  - `com.distriqt.Adverts-huawei` - contains the Huawei Ads implementation;
 
 - Starling
   - `starling` - contains the starling swc library;
   - `starling-source` - contains the starling source;
 
-
-
-
-### Dependencies
+## Dependencies
 
 To add a dependency on another package, add a line to the `dependencies` array. The simplest way is to format a string in the format `PACKAGEIDENTIFIER:VERSION`, eg:
 
 ```json
     "dependencies": [
-        "com.package.dependency.a:1.0.0" 
+        "com.package.dependency.a:1.0.0"
     ],
 ```
 
@@ -115,8 +104,8 @@ You can repeat this to add multiple dependencies:
 
 ```json
     "dependencies": [
-        "com.package.dependency.a:1.0.0", 
-        "com.package.dependency.b:1.2.0", 
+        "com.package.dependency.a:1.0.0",
+        "com.package.dependency.b:1.2.0",
         "com.package.dependency.c:4.0.0"
     ],
 ```
@@ -125,8 +114,8 @@ If you wish you can also add a dependency defined as an object:
 
 ```json
     "dependencies": [
-        { 
-            "id": "com.package.dependency.a", 
+        {
+            "id": "com.package.dependency.a",
             "version": "1.0.0"
         }
     ],
@@ -134,27 +123,27 @@ If you wish you can also add a dependency defined as an object:
 
 both these formats are equivalent and can be mixed:
 
-
 ```json
     "dependencies": [
-        { 
-            "id": "com.package.dependency.a", 
+        {
+            "id": "com.package.dependency.a",
             "version": "1.0.0"
         },
-        "com.package.dependency.b:1.2.0", 
+        "com.package.dependency.b:1.2.0",
         "com.package.dependency.c:4.0.0"
     ],
 ```
 
+## Configuration Parameters
 
-### Configuration
+**Optional**
 
-If your extension requires any configuration variables (eg for manifest or info addition substitutions) you should add them to the `configuration`. This is simply an array of configuration parameter names that your extension uses an optional "required" flag and an optional "defaultValue". 
+If your extension requires any configuration variables (eg for manifest or info addition substitutions) you should add them to the `parameters`. This is simply an array of configuration parameter names that your extension uses, an optional "required" flag, and an optional "defaultValue".
 
 These should be named exactly as you use them in the manifest/additions for correct substitution, **including case**.
 
 ```json
-    "configuration": [
+    "parameters": [
         "packageParam",
         "requiredParam:required",
         {
@@ -167,9 +156,7 @@ These should be named exactly as you use them in the manifest/additions for corr
 
 We highly recommend providing default values, this is important to facilitate easy installation of a package without requiring the user to populate configuration values. Obviously certain values will require configuration such as app identifiers, however wherever possible you should provide default values.
 
-
-
-### Tags 
+## Tags
 
 Providing tags for your package allows you to tag key features of your package, and will be used to improve the visibility of your package in the repository. You should just specify tags for the key aspects of your package to ensure it appears in appropriate search results.
 
@@ -179,15 +166,13 @@ You specify tags as an array of strings in the package json file, for example:
 "tags": [ "advertising", "app-tracking-transparency", "identifier", "idfa" ]
 ```
 
-
-
-### License
+## License
 
 **Optional**
 
 You can specify a license associated with this extension and whether the access to the extension requires some private authentication or purchase.
 
-For example you can specify a public MIT license via something like: 
+For example you can specify a public MIT license via something like:
 
 ```json
 "purchaseUrl": "",
@@ -200,8 +185,7 @@ For example you can specify a public MIT license via something like:
 
 This means the package is publicly available and requires no authentication and is governed by the MIT license as linked in the `url`.
 
-The `purchaseUrl` is a property that you can set which will be made available for private packages. 
-
+The `purchaseUrl` is a property that you can set which will be made available for private packages.
 
 ```json
 "purchaseUrl": "https://airnativeextensions.com/extension/com.distriqt.Application",
@@ -212,18 +196,18 @@ The `purchaseUrl` is a property that you can set which will be made available fo
 },
 ```
 
-In this case the package is marked as private and requires authentication. The details of the license are available at the `url` and the `purchaseUrl` will be presented to the user to obtain a license in certain circumstances. 
+In this case the package is marked as private and requires authentication. The details of the license are available at the `url` and the `purchaseUrl` will be presented to the user to obtain a license in certain circumstances.
 
+## Assets
 
+**Optional**
 
-### Assets
-
-You can add assets to a directory named `assets`. These are static assets that a user should add into their project, such as text files or images. Generally we advise against using this mechanism but there are times when it is required.  
+You can add assets to a directory named `assets`. These are static assets that a user should add into their project, such as text files or images. Generally we advise against using this mechanism but there are times when it is required.
 
 These are often platform specific so the assets folder should contain sub-folders for each of the required platforms, eg for iOS and Android:
 
 ```
-assets 
+assets
 |____ common
   |____ some_required_file_for_all_platforms.ext
 |____ ios
@@ -234,24 +218,150 @@ assets
 
 The assets folder will be deployed into the user's application directory and the user is instructed to add these directories to their builds in the IDE usage documentation.
 
+## Platforms
 
+**Optional**
 
+Commonly when developing native extensions you have additions to the application descriptor that are required for specific platforms, such as manifest additions for Android and info additions / entitlements for iOS.
 
-## Building a package
+To deal with this you can provide specific files in your package that will be used during a merge process to construct an application descriptor for the user's application.
 
-Building is the process of constructing a package of your content. 
-
-Once you have completed placing your content in the structure you can use the `build` command to construct the package. 
-
+These files are placed in a series of folders within the `platforms` folder. The files must be named exactly as per the documentation below and you must structure their contents to match the expected format.
 
 ```
-apm build 
+platforms
+|____macos
+|____ios
+| |____Entitlements.xml
+| |____InfoAdditions.xml
+|____android
+| |____AndroidManifest.xml
+|____windows
+```
+
+### Android
+
+On Android you can provide an `AndroidManifest.xml` file which will be run through a manifest merge process with all the other packages used by an application before being used to build an application descriptor.
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<manifest
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.extension" >
+
+    <uses-sdk android:minSdkVersion="19" />
+
+    <application>
+    </application>
+
+</manifest>
+```
+
+You can add any specific requirements your extension requires to this file, such as permissions, activities, services etc.
+
+> Note: Do not add manifest entries required for dependency libraries. You may have had these in your documentation for your extension, but they aren't required here as they should be included with the dependency library. Just add the manifest entries specific to your extension.
+
+You can use your configuration parameters in the manifest by surrounding the parameter name with `${}` eg, `${PARAMETER}`, you must match the name exactly, including case. There are also some default ones that will be generated for you such as:
+
+- `${applicationId}`: Inserts the application android package name (eg `air.com.example.app`)
+
+Example:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<manifest
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.distriqt.extension.cameraui" >
+
+    <uses-sdk android:minSdkVersion="19" />
+
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+
+    <application android:hardwareAccelerated="true">
+
+        <provider
+            android:name="com.distriqt.extension.cameraui.content.FileProvider"
+            android:authorities="${applicationId}.camerauifileprovider"
+            android:grantUriPermissions="true"
+            android:exported="false">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/distriqt_cameraui_paths" />
+        </provider>
+
+        <activity   android:name="com.distriqt.extension.cameraui.permissions.AuthorisationActivity"
+                    android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+    </application>
+
+</manifest>
+```
+
+### iOS
+
+On iOS you can provide an `InfoAdditions.xml` file and an `Entitlements.xml` file. These files are simple xml files with the following structure:
+
+`InfoAdditions.xml`:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<InfoAdditions>
+
+    <!-- Add your additions here -->
+
+</InfoAdditions>
+```
+
+`Entitlements.xml`:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<Entitlements>
+
+    <!-- Add your entitlements here -->
+
+</Entitlements>
+```
+
+You can use your configuration parameters in the manifest by surrounding the parameter name with `${}` eg, `${PARAMETER}`, you must match the name exactly, including case.
+
+Example `InfoAdditions.xml` using several parameters for the usage descriptions:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<InfoAdditions>
+
+    <key>NSCameraUsageDescription</key>
+    <string>${cameraUsageDescription}</string>
+
+    <key>NSMicrophoneUsageDescription</key>
+    <string>${microphoneUsageDescription}</string>
+
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>${photoLibraryUsageDescription}</string>
+
+    <key>NSPhotoLibraryAddUsageDescription</key>
+    <string>${photoLibraryAddUsageDescription}</string>
+
+</InfoAdditions>
+```
+
+> Note: For the usage description and similar tags we have introduced the convention of using the name of the key, removing the "NS" prefix and starting with a lower case character. For example in the above the `NSCameraUsageDescription` value is `cameraUsageDescription`. We suggest you follow this convention for any standard iOS / macOS values.
+
+# Building a package
+
+Building is the process of constructing a package of your content.
+
+Once you have completed placing your content in the structure you can use the `build` command to construct the package.
+
+```
+apm build
 ```
 
 (or use the folder name if you have if in a subdirectory `apm build packageFolder`)
 
 This will output the critical information from the package. verify the content and then construct a `airpackage` file which you can publish. The `airpackage` file is just a zip file but named for easy identification.
-
 
 For example:
 
@@ -269,11 +379,9 @@ Building package
 ✓ Package built: com.distriqt.IDFA_5.0.29.airpackage
 ```
 
+# Publishing
 
-
-## Publishing 
-
-Publishing is the process of listing your package in the AIR package repository. 
+Publishing is the process of listing your package in the AIR package repository.
 
 In order to do this you must firstly you must upload the `airpackage` package to your `sourceUrl` destination. Publishing will fail if this is not available.
 
@@ -286,7 +394,6 @@ apm publish <your.airpackage>
 This process will again verify the content, verify the sourceUrl is accessible, generate a checksum of the file and then check the specified dependencies are available in the repository.
 
 Once this has been completed successfully the package will be listed in the repository.
-
 
 For example:
 
@@ -310,28 +417,19 @@ Publishing package: com.distriqt.IDFA_5.0.29.airpackage
 ✓ Package published
 ```
 
-
-### Publisher token
+## Publisher token
 
 In order to publish to the AIR package repository you will need a publisher token. Publisher tokens are placed in your user `.apm_config` file when you call the following:
-
 
 ```shell
 apm config set publisher_token XXXXXXXX
 ```
 
-
 Currently these can only be issued directly. Please contact us if you wish to publish a package.
 
-
-
-
-
-
-## Example 
+# Example
 
 The following process illustrates the basic process to create a package. We will leave most options as the defaults.
-
 
 1. Create your package in a directory `PACKAGE_NAME` (this is just a directory name we are using for organisational purposes):
 
@@ -343,12 +441,9 @@ apm create PACKAGE_NAME
 - Set the type to match your package type (`swc` / `src` / `ane`)
 - Set the version, eg `1.0.0`
 
-
 2. Copy your library to the appropriate directory eg `library.swc` copy to `PACKAGE_NAME/swc/library.swc`
 
-
 3. Edit `README.md` to describe your package
-
 
 4. Edit `package.json` setting the url where you plan to upload the file to. We suggest using github releases:
 
@@ -356,12 +451,11 @@ apm create PACKAGE_NAME
 https://github.com/ORGANISATION/REPOSITORY/releases/download/VERSION/com.example.package_1.0.0.airpackage
 ```
 
-eg 
+eg
 
 ```
 https://github.com/distriqt/example-package/releases/download/v1.0.0/com.example.package_1.0.0.airpackage
 ```
-
 
 5. Build your `airpackage`:
 
@@ -371,8 +465,7 @@ apm build PACKAGE_NAME
 
 - This will create the package eg: `com.example.package_1.0.0.airpackage`
 
-
-6. Upload to your url, if you are using github releases we suggest the following : 
+6. Upload to your url, if you are using github releases we suggest the following :
 
 - Create a new release: "https://github.com/ORGANISATION/REPOSITORY/releases/new"
 - Name the new release the same as your `VERSION`, eg: `v1.0.0`
@@ -380,10 +473,8 @@ apm build PACKAGE_NAME
 
 > Note: You can use the [github client](https://github.com/cli/cli) to easily create and upload assets, we use this tool to automate releases and package uploads. It is a super useful tool for anyone using github and highly recommended.
 
-
 7. Publish the `airpackage` to the repository, eg:
 
 ```
 apm publish com.example.package_1.0.0.airpackage
 ```
-
