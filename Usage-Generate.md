@@ -45,7 +45,7 @@ In either case, the process will read any content that is found at the destinati
 - `id`
 - `versionNumber`
 - `versionLabel` (if specified)
-- `android` / manifestAdditions
+- `android` / `manifestAdditions`
 - `iPhone` / `InfoAdditions`
 - `iPhone` / `Entitlements`
 - `extensions`
