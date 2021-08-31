@@ -300,28 +300,34 @@ Example:
 
 ### iOS
 
-On iOS you can provide an `InfoAdditions.xml` file and an `Entitlements.xml` file. These files are simple xml files with the following structure:
+On iOS you can provide an `InfoAdditions.xml` file and an `Entitlements.xml` file. These files are xml files, following the "plist" structure:
 
 `InfoAdditions.xml`:
 
 ```xml
-<?xml version="1.0" encoding="utf-8"?>
-<InfoAdditions>
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
 
-    <!-- Add your additions here -->
+    <!-- Add your info additions here -->
 
-</InfoAdditions>
+</dict>
+</plist>
 ```
 
 `Entitlements.xml`:
 
 ```xml
-<?xml version="1.0" encoding="utf-8"?>
-<Entitlements>
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
 
     <!-- Add your entitlements here -->
 
-</Entitlements>
+</dict>
+</plist>
 ```
 
 You can use your configuration parameters in the manifest by surrounding the parameter name with `${}` eg, `${PARAMETER}`, you must match the name exactly, including case.
@@ -329,8 +335,10 @@ You can use your configuration parameters in the manifest by surrounding the par
 Example `InfoAdditions.xml` using several parameters for the usage descriptions:
 
 ```xml
-<?xml version="1.0" encoding="utf-8"?>
-<InfoAdditions>
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
 
     <key>NSCameraUsageDescription</key>
     <string>${cameraUsageDescription}</string>
@@ -344,7 +352,8 @@ Example `InfoAdditions.xml` using several parameters for the usage descriptions:
     <key>NSPhotoLibraryAddUsageDescription</key>
     <string>${photoLibraryAddUsageDescription}</string>
 
-</InfoAdditions>
+</dict>
+</plist>
 ```
 
 > Note: For the usage description and similar tags we have introduced the convention of using the name of the key, removing the "NS" prefix and starting with a lower case character. For example in the above the `NSCameraUsageDescription` value is `cameraUsageDescription`. We suggest you follow this convention for any standard iOS / macOS values.
