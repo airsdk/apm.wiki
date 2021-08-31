@@ -1,21 +1,10 @@
 # Generate
 
-Once you have installed your packages the `generate` commands allows you to generate certain configuration files for your application. These commands will analyse all of the packages you have installed and add the appropriate entries into the specified output.
+Once you have installed your packages the `generate` commands allow you to generate certain configuration files for your application. These commands will analyse all of the packages you have installed and add the appropriate entries into the specified output.
 
 ## Application Descriptor
 
 The most useful of these commands will be the generation of the application descriptor.
-
-> **What currently works?**
->
-> Android merging with all package manifests is complete and you should expect to get a valid android `manifestAdditions` entry in your application descriptor.
->
-> The `extensions` node should be correctly populated with all the `extensionID` entries.
->
-> We are still looking for suggestions to better handle the output destination and suggestions on handling reading existing values.
-> Currently we read the application descriptor destination and make modifications to it. We were considering building from a supplied template but figure the destination file probably is a good place for this.
->
-> iOS merging is **not** implemented.
 
 ```
 apm generate app-descriptor
@@ -31,6 +20,17 @@ The process for creating app descriptor includes merging all the following and r
 - required configuration variables to be inserted into the above
 
 Once complete you will have an application descriptor with all the required Android manifest additions, iOS InfoAdditions and Entitlements and extension IDs ready for use in your application.
+
+> **What currently works?**
+>
+> Android merging with all package manifests is complete and you should expect to get a valid android `manifestAdditions` entry in your application descriptor.
+>
+> The `extensions` node should be correctly populated with all the `extensionID` entries.
+>
+> We are still looking for suggestions to better handle the output destination and suggestions on handling reading existing values.
+> Currently we read the application descriptor destination and make modifications to it. We were considering building from a supplied template but figure the destination file probably is a good place for this.
+>
+> iOS merging is **not** implemented.
 
 By default the output will be written to `src/${filename}-app.xml`. `filename` will either be the value of the `filename` property in your project definition file, or the value of `name` (with all whitespace removed).
 
