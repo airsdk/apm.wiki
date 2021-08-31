@@ -2,14 +2,13 @@
 
 ---
 
-Background 
+Background
 
 1. [[Concept|Concept]]
 
-
 ---
 
-Client 
+Client
 
 - [[Installation|Installation]]
 - [[Quick Start|Quick Start]]
@@ -20,33 +19,38 @@ Client
     - [[version|Usage#version]]
     - [[help|Usage#help]]
     - [[config|Usage#config]]
-    
   - [[Authentication|Usage#authentication]]
 
   - [[Project|Usage-ProjectsAndPackages#project]]
+
     - [[init|Usage-ProjectsAndPackages#initialise]]
     - [[project config|Usage-ProjectsAndPackages#configuration]]
-  
+
   - [[Packages|Usage-ProjectsAndPackages#packages]]
+
     - [[list|Usage-ProjectsAndPackages#list]]
     - [[search|Usage-ProjectsAndPackages#search]]
     - [[view|Usage-ProjectsAndPackages#view]]
     - [[install|Usage-ProjectsAndPackages#install]]
     - [[uninstall|Usage-ProjectsAndPackages#uninstall]]
-    
-  - [[AIR SDK|Usage-AIRSDK]]
-    - [[list|Usage-AIRSDK#list]]
-    - [[information|Usage-AIRSDK#information]]
-    - [[install|Usage-AIRSDK#install]]
 
-  - [[Creating Packages|Usage-CreatingPackages]]
-    - [[Creating|Usage-CreatingPackages#creating-a-package]]
-    - [[Building|Usage-CreatingPackages#building-a-package]]
-    - [[Publishing|Usage-CreatingPackages#publishing]]
-    - [[Example|Usage-CreatingPackages#example]]
+  - [[Generate|Usage-Generate]]
 
-  - [[Generate App Descriptor|Usage-GenerateAppDescriptor]]
+    - [[Application Descriptor|Usage-Generate#application-descriptor]]
 
+- [[Creating Packages|Usage-CreatingPackages]]
+  - [[Creating|Usage-CreatingPackages#creating-a-package]]
+  - [[Building|Usage-CreatingPackages#building-a-package]]
+  - [[Publishing|Usage-CreatingPackages#publishing]]
+  - [[Example|Usage-CreatingPackages#example]]
+
+---
+
+- [[AIR SDK|Usage-AIRSDK]]
+
+  - [[list|Usage-AIRSDK#list]]
+  - [[information|Usage-AIRSDK#information]]
+  - [[install|Usage-AIRSDK#install]]
 
 ---
 
