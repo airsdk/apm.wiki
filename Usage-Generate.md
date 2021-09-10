@@ -25,12 +25,12 @@ Once complete you will have an application descriptor with all the required Andr
 >
 > Android merging with all package manifests is complete and you should expect to get a valid android `manifestAdditions` entry in your application descriptor.
 >
-> The `extensions` node should be correctly populated with all the `extensionID` entries.
+> iOS InfoAdditions and Entitlements are merged from packages and inserted into `iPhone.InfoAdditions` and `iPhone.Entitlements`.
+>
+> The `extensions` node will be correctly populated with all the `extensionID` entries.
 >
 > We are still looking for suggestions to better handle the output destination and suggestions on handling reading existing values.
 > Currently we read the application descriptor destination and make modifications to it. We were considering building from a supplied template but figure the destination file probably is a good place for this.
->
-> iOS merging is **not** implemented.
 
 By default the output will be written to `src/${filename}-app.xml`. `filename` will either be the value of the `filename` property in your project definition file, or the value of `name` (with all whitespace removed).
 
@@ -42,6 +42,7 @@ apm generate app-descriptor example-app.xml
 
 In either case, the process will read any content that is found at the destination file and only overwrite the appropriate sections including:
 
+- namespace (to correctly set the AIR version)
 - `id`
 - `versionNumber`
 - `versionLabel` (if specified)
@@ -50,11 +51,13 @@ In either case, the process will read any content that is found at the destinati
 - `iPhone` / `Entitlements`
 - `extensions`
 
-Other sections will remain the same, eg if you have a list of icons in the file they will remain.
+Other sections will remain the same, eg if you have a list of `icons` in the file they will remain.
 
 ### Advanced configuration
 
 You may wish to add in other configuration items, such as additional manifest entries. This can be done by supplying some additional configuration files.
+
+> You may wish to use this approach to integrate extensions that aren't supplied as an airpackage.
 
 #### Android
 
@@ -78,8 +81,31 @@ The `AndroidManifest.xml` file at this location will be merged with all the othe
 </manifest>
 ```
 
-Or you may wish to use this approach to integrate extensions that aren't supplied as an airpackage.
+> Note: The file must have the correct manifest tag as above to be able to be processed correctly.
 
 #### iOS
 
-> Coming soon
+If you wish to provide additional plist entries you can add a file at the following location alongside your `project.apm`:
+
+```
+project.apm
+config
+|___ ios
+  |___ InfoAdditions.xml
+  |___ Entitlements.xml
+```
+
+The `InfoAdditions.xml` and `Entitlements.xml` files at this location will be merged with all the other manifest files from the other packages and added into your info additions and entitlements respectively. One can add one or both of these files. For example you may wish to set a specific `minSdkVersion` or `targetSdkVersion` for your application, you could then set the contents of the `InfoAdditions.xml` file to be:
+
+```
+<plist version="1.0">
+<dict>
+
+  <key>MinimumOSVersion</key>
+  <string>9.0</string>
+
+</dict>
+</plist>
+```
+
+> Note: The file must be in this plist format with the `plist` and `dict` nodes, as above, to be able to be processed correctly. This is the same format for `InfoAdditions.xml` and `Entitlements.xml`

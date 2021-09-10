@@ -13,12 +13,21 @@ Client
 - [[Installation|Installation]]
 - [[Quick Start|Quick Start]]
 
+  - [[Initialise|Quick Start#initialise]]
+  - [[Search|Quick Start#search]]
+  - [[Install|Quick Start#install]]
+  - [[Configure|Quick Start#configure]]
+  - [[Application Descriptor|Quick Start#application-descriptor]]
+
 - [[Usage|Usage]]
 
   - [[General|Usage#general]]
+
     - [[version|Usage#version]]
     - [[help|Usage#help]]
     - [[config|Usage#config]]
+    - [[updating apm|Usage#updating-apm]]
+
   - [[Authentication|Usage#authentication]]
 
   - [[Project|Usage-ProjectsAndPackages#project]]
@@ -33,6 +42,7 @@ Client
     - [[view|Usage-ProjectsAndPackages#view]]
     - [[install|Usage-ProjectsAndPackages#install]]
     - [[uninstall|Usage-ProjectsAndPackages#uninstall]]
+    - [[update|Usage-ProjectsAndPackages#update]]
 
   - [[Generate|Usage-Generate]]
 
