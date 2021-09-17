@@ -59,6 +59,26 @@ You may wish to add in other configuration items, such as additional manifest en
 
 > You may wish to use this approach to integrate extensions that aren't supplied as an airpackage.
 
+#### Application Descriptor Template
+
+The generate command utilises an application template to inject the generated values into. By default this is the output destination file.
+
+If you wish to provide a base application descriptor that will be used as the template for every call to `apm generate app-descriptor` you can create a file at the following location:
+
+```
+project.apm
+config
+|___ application-descriptor.xml
+```
+
+This file if present will be used as the base template and any changes made in the output file will be overwritten. So if you create this file it is important that you update it when developing.
+
+> The order of precedence of these templates is as follows:
+>
+> - `config/application-descriptor.xml`;
+> - output path (either the command line parameter or the default `src/${filename}-app.xml`);
+> - built-in template (if neither of the above are present);
+
 #### Android
 
 If you wish to provide additional manifest entries you can add a file at the following location alongside your `project.apm`:
