@@ -1,8 +1,6 @@
-
 # Package
 
-
-A package defines a library and it's dependencies. 
+A package defines a library and it's dependencies.
 
 - version
 - location
@@ -11,12 +9,9 @@ A package defines a library and it's dependencies.
 - iOS Info Additions and Entitlements
 - required configuration variables to be inserted into the above
 
+A package is a single package file comprised of a series of files in a structure with a main "package definition" file.
 
-A package is a single package file comprised of a series of files in a structure with a main "package definition" file. 
-
-
-
-## Structure 
+## Structure
 
 A package is a zip file containing the following structure:
 
@@ -38,58 +33,51 @@ A package should contain only one of the directories: `swc`, `src`, `ane` which 
 
 We highly recommend including a `CHANGELOG.md` file with a list detailing the changes in your package. All of the content packaged will be included in a build so don't include the source for a swc alongside the swc or you will end up with duplicate definitions. (You should create two different packages if you wish to create a source and compiled version of your package).
 
-
-
-
-
 ## Index
 
-A file(s) containing information about the library. 
-
+A file(s) containing information about the library.
 
 `package.json`:
 
 ```json title="package.json"
 {
-    "id": "com.package.example",
-    "name": "Example package definition",
-    "url": "https://example.com/package/",
-    "docUrl": "https://example.com/package/asdocs",
-    "description": "An example of a package definition",
-    "type": "swc",
+  "id": "com.package.example",
+  "name": "Example package definition",
+  "url": "https://example.com/package/",
+  "docUrl": "https://example.com/package/asdocs",
+  "description": "An example of a package definition",
+  "type": "swc",
 
-    "version":"1.0.0",
-    "sourceUrl": "https://github.com/ORG/REPO/releases/download/v1.0.0/com.package.example_1.0.0.airpackage",
-    "publishedAt": "2021-05-17T00:00:00.000Z",
-    "purchaseUrl": "",
-    "license": {
-        "type": "MIT",
-        "url": "https://example.com/package/license",
-        "public": true
+  "version": "1.0.0",
+  "sourceUrl": "https://github.com/ORG/REPO/releases/download/v1.0.0/com.package.example_1.0.0.airpackage",
+  "publishedAt": "2021-05-17T00:00:00.000Z",
+  "status": "release",
+  "purchaseUrl": "",
+  "license": {
+    "type": "MIT",
+    "url": "https://example.com/package/license",
+    "public": true
+  },
+  "dependencies": [
+    {
+      "id": "com.package.dependency.a",
+      "version": "2.4.0"
     },
-    "dependencies": [
-        { 
-            "id": "com.package.dependency.a", 
-            "version": "2.4.0"
-        },
-        { 
-            "id": "com.package.dependency.b", 
-            "version": "3.1.0"
-        },
-        "com.package.dependency.c:4.0.0", 
-    ],
-    "parameters": [
-        "packageParam",
-        "requiredParam:required",
-        {
-            "name": "paramName",
-            "required": "true",
-            "defaultValue": "someValue"
-        }
-    ],
-    "tags": [ "android", "ios" ]
+    {
+      "id": "com.package.dependency.b",
+      "version": "3.1.0"
+    },
+    "com.package.dependency.c:4.0.0"
+  ],
+  "parameters": [
+    "packageParam",
+    "requiredParam:required",
+    {
+      "name": "paramName",
+      "required": "true",
+      "defaultValue": "someValue"
+    }
+  ],
+  "tags": ["android", "ios"]
 }
 ```
-
-
-

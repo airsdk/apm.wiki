@@ -90,6 +90,18 @@ Examples:
   - `starling` - contains the starling swc library;
   - `starling-source` - contains the starling source;
 
+## Status
+
+You can set a status for your package version which will determine how it gets shown in searches by `apm`.
+
+The current values are:
+
+| Value               | Description                                                                                                                                               |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `release` (default) | a normal released version available to be installed and appears in any searches                                                                           |
+| `prerelease`        | a pre-release version for testing, this will only be appear to users who add the `--include-prerelease` flag to install/search/view commands              |
+| `discontinued`      | use this when you no longer wish to maintain a package, it will no longer appear in searches but will still install for users who previously installed it |
+
 ## Dependencies
 
 To add a dependency on another package, add a line to the `dependencies` array. The simplest way is to format a string in the format `PACKAGEIDENTIFIER:VERSION`, eg:
@@ -383,6 +395,8 @@ Building package
 - type:        ane
 - tags:        advertising,app-tracking-transparency,identifier,idfa
 - version:     5.0.29
+- status:      prerelease
+- publishedAt: 2021-09-30T00:00:00.000Z
 - sourceUrl:   https://github.com/distriqt/ANE-IDFA/releases/download/v5.0.029/com.distriqt.IDFA_5.0.29.airpackage
 ✓ Package content verified
 ✓ Package built: com.distriqt.IDFA_5.0.29.airpackage
@@ -391,6 +405,12 @@ Building package
 # Publishing
 
 Publishing is the process of listing your package in the AIR package repository.
+
+> Please note there is no way to "unpublish" a package. As once published a package can be used by other developers, unpublishing a package can have repercussions on many developers. If you wish to unpublish a package contact the repository administrators and they will review the package.
+>
+> We suggest that you make sure the information output from the build is correct and test by installing the package locally in an application before publishing.
+>
+> If you no longer plan to maintain a package you can mark the versions as "discontinued" and they will no longer appear in searches. See [status](#status) for more information.
 
 In order to do this you must firstly you must upload the `airpackage` package to your `sourceUrl` destination. Publishing will fail if this is not available.
 
@@ -416,6 +436,8 @@ Publishing package: com.distriqt.IDFA_5.0.29.airpackage
 - type:        ane
 - tags:        advertising,android,app-tracking-transparency,identifier,idfa,ios
 - version:     5.0.29
+- status:      prerelease
+- publishedAt: 2021-09-30T00:00:00.000Z
 - sourceUrl:   https://github.com/distriqt/ANE-IDFA/releases/download/v5.0.029/com.distriqt.IDFA_5.0.29.airpackage
 ✓ Package content verified
 ✓ Package definition file loaded
