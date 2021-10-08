@@ -22,3 +22,15 @@ To help developers who rely on your code, we recommend starting your package ver
 | Changes that break backward compatibility | Major release | Increment the first digit and reset middle and last digits to zero | 2.0.0 |
 
 
+
+### Version Ranges
+
+You can use version ranges to specify what sort of updates your package can accept in your `package.json`. 
+
+For example, for updates to a v1.0.0 version of a package you can use:
+- `1.0.x`: to accept patch releases;
+- `1.x.x`: to accept minor releases;
+- `x.x.x`: to accept major releases (i.e. the latest)
+
+Generally accepting minor or patch releases for a dependency is the best approach. Major releases will often be breaking.
+

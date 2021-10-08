@@ -146,6 +146,24 @@ both these formats are equivalent and can be mixed:
     ],
 ```
 
+### Dependency Versions 
+
+You can specify a specific version of a package as a dependency or you can specify a "version range". Specifying a "version range" allows your package to specify which updates to accept from dependencies. This is important if there are patches or updates to a dependency that you would like to allow for without having to publish a new package. 
+
+For example to accept patch releases to a dependency package you can specify the following:
+
+```json
+    "dependencies": [
+        {
+            "id": "com.package.dependency.a",
+            "version": "1.0.x"
+        }
+    ],
+```
+
+For more details on acceptable values for version ranges see the documentation on [[Versioning|Versioning]].
+
+
 ## Configuration Parameters
 
 **Optional**
