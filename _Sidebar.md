@@ -54,6 +54,8 @@ Client
   - [[Publishing|Usage-CreatingPackages#publishing]]
   - [[Example|Usage-CreatingPackages#example]]
 
+- [[Versioning|Versioning]]
+
 ---
 
 - [[AIR SDK|Usage-AIRSDK]]

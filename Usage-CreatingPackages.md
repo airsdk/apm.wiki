@@ -32,7 +32,7 @@ Open up the `package.json` file in a text editor. It is important that you set t
 - `name`: The name of the package;
 - `description`: A valid description of the package;
 - `type`: Must be one of the supported types, `ane`, `swc` or `src`;
-- `version`: SemVer version for this version of the package;
+- `version`: [[SemVer version|Versioning]] for this version of the package;
 - `sourceUrl`: A url for downloading this version of the package,
 
 The source url can be any location you specify. We suggest using github releases and adding this package zip as a release asset. The url would then be of the form:
