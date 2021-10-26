@@ -75,7 +75,8 @@ A file(s) containing information about the library.
     {
       "name": "paramName",
       "required": "true",
-      "defaultValue": "someValue"
+      "defaultValue": "someValue",
+      "description": "A description of the value, can contain links to documentation: https://docs.example.com/package/paramName"
     }
   ],
   "tags": ["android", "ios"]

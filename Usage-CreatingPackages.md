@@ -168,23 +168,31 @@ For more details on acceptable values for version ranges see the documentation o
 
 **Optional**
 
-If your extension requires any configuration variables (eg for manifest or info addition substitutions) you should add them to the `parameters`. This is simply an array of configuration parameter names that your extension uses, an optional "required" flag, and an optional "defaultValue".
+If your extension requires any configuration variables (eg for manifest or info addition substitutions) you should add them to the `parameters`. This is an array of configuration parameter names that your extension uses, and can include optional fields:
+- whether the parameter is `required`;
+- a `defaultValue`;
+- a `description`;
 
-These should be named exactly as you use them in the manifest/additions for correct substitution, **including case**.
+These should be named exactly as you use them in the manifest/additions for correct substitution, **including case**. They can either be a simple string with the parameter name, or an object containing the parameter fields:
 
 ```json
     "parameters": [
         "packageParam",
-        "requiredParam:required",
         {
             "name": "otherRequiredParam",
             "required": "true",
-            "defaultValue": "A default value for the param"
+            "defaultValue": "A default value for the param",
+            "description": "A description for the parameter displayed when the user asks for a description of a param"
         }
     ],
 ```
 
-We highly recommend providing default values, this is important to facilitate easy installation of a package without requiring the user to populate configuration values. Obviously certain values will require configuration such as app identifiers, however wherever possible you should provide default values.
+We highly recommend providing a `defaultValue`, this is important to facilitate easy installation of a package without requiring the user to populate configuration values. Obviously certain values will require configuration such as service identifiers, however wherever possible you should provide functional default values.
+
+If you specify the parameter is **required** then operations such as generating the application descriptor will fail if the parameter is not set. This is important for things like service identifiers.
+
+The `description` field is a description of the parameter. This will help your users correctly set the value for the parameter. You can include links to documentation or any information that will help a user understand the usage of the parameter. The descriptions are displayed with the `apm project config describe` command.
+
 
 ## Tags
 

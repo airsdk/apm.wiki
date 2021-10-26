@@ -86,6 +86,7 @@ lists available AIR SDK versions
 apm airsdk list          lists available AIR SDK versions
 ```
 
+
 #### Config
 
 The config command controls global configuration parameters that are used across all usages of apm. These values are stored in a user configuration file in a `.apm_config` file in the user's home directory.
@@ -102,6 +103,7 @@ You can print the current value using get:
 apm config get github_token
 ```
 
+
 ## Updating APM
 
 Updating APM is a special instance of the package update command. It will check for a more recent release and install it if available.
@@ -116,6 +118,8 @@ apm: v0.0.4-beta
 ```
 
 It will output the current version and then check for any updates.
+
+
 
 ## Authentication
 

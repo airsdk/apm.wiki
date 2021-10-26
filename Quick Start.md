@@ -125,6 +125,16 @@ apm project config set userTrackingUsageDescription "Get personalised ads"
 
 Packages will use these configuration parameters for many different things, including usage strings, account id's and optional sdk settings.
 
+If you need more information on the parameters in order to figure out what is required you can run `apm project config describe` and the descriptions of each parameter (along with associated packages) will be displayed:
+
+```
+apm project config describe 
+
+# [com.distriqt.IDFA]: Usage description presented on iOS when authorisation is requested
+userTrackingUsageDescription=Allows us to deliver personalized ads for you. (required)
+```
+
+
 ## Application Descriptor
 
 After installing or updating a package you will want to update your application descriptor to include all the correct manifest additions and info additions.

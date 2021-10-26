@@ -39,18 +39,67 @@ Creates a project definition file, eg:
 
 ### Configuration
 
-This command allows you to set / get parameters that are used for extensions when generating your application descriptor.
+This command allows you to set and get parameters that are used for extensions when generating your application descriptor.
 
-Set:
+#### Get 
+
+To list the current configuration you can call `apm project config` or `apm project config get`. This will list out all the current configuration parameters and their current values.
+
+For example: 
+
+```shell
+$ apm project config get
+
+facebookAdvertiserIDCollectionEnabled=true
+facebookAppId=
+facebookAutoInitEnabled=true
+facebookAutoLogAppEventsEnabled=true
+facebookDisplayName=Facebook app name
+photoLibraryAddUsageDescription=Access to photo library is required to save images and videos.
+photoLibraryUsageDescription=Access to photo library is required to save images and videos.
+somekey=avaule
+test=value
+userTrackingUsageDescription=Allows us to deliver personalized ads for you.
+```
+
+You can retrieve a single parameter value using:
+
+```
+apm project config get <param>
+```
+
+where `<param>` is the name of the parameter to retrieve.
+
+
+#### Describe
+
+If you need help understanding what the configuration parameters represent you can use the `describe` command:
+
+```
+apm project config describe <param>
+```
+
+where `<param>` is the name of the parameter to retrieve. If you omit the parameter name then the description of all the parameters will be displayed.
+
+For example:
+
+```shell
+$ apm project config describe facebookAppId
+
+# [com.distriqt.facebook.Core]: The App ID for your Facebook application
+#         See https://docs.airnativeextensions.com/docs/facebookapi/get-started
+facebookAppId=XXXXXXXXX (required)
+```
+
+You will note that the package identifier that uses this parameter is displayed along with the description from the package. If multiple packages use the same parameter then the description from each package will be printed beside the package identifier.
+
+
+#### Set
+
+To set or update a configuration parameter value you use the `set` command:
 
 ```shell
 apm project config set <param> <value>
-```
-
-Get:
-
-```shell
-apm project config get <param>
 ```
 
 - `<param>` is the name of the parameter to set/get;
@@ -59,15 +108,19 @@ apm project config get <param>
 For example:
 
 ```shell
-$ apm project config set FACEBOOK_APP_ID 1234567890
+$ apm project config set facebookAppId 1234567890
 ```
 
-Adds the configuration value to your `project.apm`
+This will add or update the configuration value in your `project.apm`
 
 ```json
 {
   "configuration": {
-    "FACEBOOK_APP_ID": "1234567890"
+    "facebookAppId": {
+      "name": "facebookAppId",
+      "required": "true",
+      "value": "1234567890"
+    }
   },
   "name": "APM Test",
   "id": "com.apm.test",
@@ -79,11 +132,12 @@ Adds the configuration value to your `project.apm`
 
 You will find that when packages are installed some default values may be inserted into the configuration object. You may have to edit these to reflect your particular requirements or settings.
 
-Additionally calling `apm project config` will list out all the current configuration parameters and their current values.
+
 
 ## Packages
 
 Packages are containers for AIR libraries, such as `swc`'s, `ane`'s and packaged source code. All these commands require a project definition file in the current directory.
+
 
 ### List
 
