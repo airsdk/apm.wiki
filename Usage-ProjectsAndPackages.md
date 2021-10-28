@@ -286,6 +286,43 @@ Uninstall package : com.distriqt.Core
 com.distriqt.Core :: Required by another package - skipping uninstall
 ```
 
+
+### Outdated
+
+This command will check the registry to see if any updates are available for the packages you currently have installed. 
+
+For example, the following output indicates there is an update to the `com.distriqt.facebook.Core` package from the installed version of 9.3.1 to 9.3.2: 
+
+```
+$ apm outdated
+
+identifier                   installed      available
+com.distriqt.facebook.Core   9.3.1          9.3.2
+com.distriqt.IDFA            5.0.31         5.0.31
+```
+
+By default this will only list the project dependencies you have installed directly in your project and not all the package dependencies. You can check the package dependencies as well by passing the `--all` parameter.
+
+For example: 
+
+```
+$ apm outdated --all
+
+identifier                                installed      available
+com.distriqt.facebook.Core                9.3.1          9.3.2
+com.jetbrains.kotlin                      1.4.10         1.4.10
+com.android.installreferrer               1.0.0          1.0.0
+com.distriqt.Bolts                        4.2.1          4.2.1
+com.distriqt.IDFA                         5.0.31         5.0.31
+com.distriqt.Core                         6.4.3          6.4.3
+com.distriqt.playservices.Base            17.5.1         17.5.1
+androidx.core                             1.3.2          1.3.2
+com.distriqt.playservices.AdsIdentifier   17.0.0         17.0.0
+```
+
+If you have access to a colour terminal the packages that have updates available will be highlighted. 
+
+
 ### Update
 
 You will likely want to update the packages you have installed at some point. This process does several things, firstly it will go through your installed packages and determine if there is a more recent version available in the repository. If there is then the existing version will be removed and the new version installed. This is similar to calling `uninstall <package>` then `install <package> latest` but with some added advantages that all packages are done simulataneously.

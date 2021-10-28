@@ -42,6 +42,7 @@ Client
     - [[view|Usage-ProjectsAndPackages#view]]
     - [[install|Usage-ProjectsAndPackages#install]]
     - [[uninstall|Usage-ProjectsAndPackages#uninstall]]
+    - [[outdated|Usage-ProjectsAndPackages#outdated]]
     - [[update|Usage-ProjectsAndPackages#update]]
 
   - [[Generate|Usage-Generate]]
