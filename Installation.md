@@ -13,18 +13,17 @@ Using `adl` from your AIR SDK installation is currently the best approach we hav
 
 ## AIR SDK
 
-Make sure you have a recent release of the AIR SDK, the command line functionality has only been added very recently (we currently recommend 33.1.1.554).
+Make sure you have a recent release of the AIR SDK, the command line functionality has only been added during 2021.
 
-Once you have downloaded and extracted the SDK make sure that you can access it from the command line. Simplest way to confirm this is to open up your terminal app and run:
+If you have the SDK, then make sure that you can access it from the command line. Simplest way to confirm this is to open up your terminal app and run:
 
 ```
 adt -version
 ```
 
-This should output the version of the AIR SDK, eg `33.1.1.554`
+This should output the version of the AIR SDK, eg `33.1.1.554`.
 
-If not then we need to add the AIR SDK to your `PATH` environment variable, see the [environement setup](#environment-setup) section.
-
+If not then check that you have been through the [installation process for the AIR SDK](https://airsdk.dev/docs/basics/getting-started) and correctly setup your environment. 
 
 
 
@@ -96,6 +95,6 @@ Select the `Path` variable and click "Edit", then add two new entries:
 Restart your terminal and type `apm -version` and you should see the version of apm output to the terminal.
 
 > 
-> On Windows we highly recommend using the new [Windows Terminal](https://www.microsoft.com/en-us/p/windows-terminal/9n0dx20hk701) application, this will give you the best experience with APM as it supports terminal escape control characters which allow us to do progress indicators and give better feedback from the command.
+> On Windows we highly recommend using the new [Windows Terminal](https://www.microsoft.com/en-us/p/windows-terminal/9n0dx20hk701) application, this will give you the best experience with APM as it supports terminal escape control characters and colours which allow us to do progress indicators and give better feedback from the command.
 > 
 

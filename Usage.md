@@ -10,7 +10,7 @@ You should be able to run `apm -v` from a command line and it will output the cu
 
 ```shell
 $ apm -v
-0.0.1-alpha
+1.0.0
 ```
 
 You use the tool by passing arguments to the command. The commands often have parameters, eg:
@@ -43,14 +43,14 @@ The basic version outputs the version of the apm command eg
 
 ```shell
 $ apm -v
-0.0.1-alpha
+1.0.0
 ```
 
 The more complete command will output some additional version information
 
 ```shell
 $ apm version
-apm: v0.0.1-alpha
+apm: v1.0.0
 ```
 
 #### Help

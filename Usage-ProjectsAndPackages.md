@@ -57,7 +57,7 @@ facebookAutoLogAppEventsEnabled=true
 facebookDisplayName=Facebook app name
 photoLibraryAddUsageDescription=Access to photo library is required to save images and videos.
 photoLibraryUsageDescription=Access to photo library is required to save images and videos.
-somekey=avaule
+somekey=avalue
 test=value
 userTrackingUsageDescription=Allows us to deliver personalized ads for you.
 ```
@@ -93,10 +93,27 @@ facebookAppId=XXXXXXXXX (required)
 
 You will note that the package identifier that uses this parameter is displayed along with the description from the package. If multiple packages use the same parameter then the description from each package will be printed beside the package identifier.
 
+You can alternatively specify a package identifier instead of the parameter name to describe all the configuration parameters related to a package:
+
+```
+apm project config describe com.distriqt.PushNotifications
+
+# [com.distriqt.PushNotifications]: no description provided
+bundleSeedId=XEQEWRST (required)
+
+# [com.distriqt.PushNotifications]: no description provided
+apsEnvironment=development (required)
+
+# [com.distriqt.PushNotifications]: no description provided
+getTaskAllow=false (required)
+```
+
 
 #### Set
 
-To set or update a configuration parameter value you use the `set` command:
+To set or update a configuration parameter value you use the `set` command. 
+
+You can set a parameter directly by passing the parameter name and the value to the command:
 
 ```shell
 apm project config set <param> <value>
@@ -131,6 +148,143 @@ This will add or update the configuration value in your `project.apm`
 ```
 
 You will find that when packages are installed some default values may be inserted into the configuration object. You may have to edit these to reflect your particular requirements or settings.
+
+
+#### Set via Input
+
+There are several additional uses of the `set` command which will walk you through the parameters asking for input to help configure your project. 
+
+Firstly if you specify a parameter name **but no value**, the parameter description will be printed and you will be able to input a value for the parameter, eg:
+
+```
+apm project config set photoLibraryAddUsageDescription
+
+# [com.distriqt.facebook.Core]: no description provided
+photoLibraryAddUsageDescription=Access to photo library is required to save images and videos. (required)
+Set [Access to photo library is required to save images and videos.]: _
+```
+
+You then type in a value and press enter to store the value. If you just press enter the value will remain unchanged.
+
+If you specify a **package identifier** instead of a parameter name, then you will be presented each of the package configuration parameters and asked to enter a value for each.
+
+```
+apm project config set com.distriqt.PushNotifications
+
+# [com.distriqt.PushNotifications]: no description provided
+bundleSeedId=XEQEWRST (required)
+Set [XEQEWRST]:
+
+# [com.distriqt.PushNotifications]: no description provided
+apsEnvironment=production (required)
+Set [production]:
+
+# [com.distriqt.PushNotifications]: no description provided
+getTaskAllow=false (required)
+Set [false]:
+```
+
+If you just call `apm project config set` (with no **parameter name or value**)then you will be presented all of the project configuration parameters and asked to enter a value for each.
+
+```
+apm project config set
+
+# [com.distriqt.PushNotifications]: no description provided
+apsEnvironment=production (required)
+Set [production]:
+
+# [com.distriqt.PushNotifications]: no description provided
+bundleSeedId=XEQEWRST (required)
+Set [XEQEWRST]:
+
+# [com.distriqt.PushNotifications]: no description provided
+getTaskAllow=false (required)
+Set [false]:
+
+# [com.distriqt.GameServices]: no description provided
+playGamesAppId=XXXXXXXX (required)
+Set [XXXXXXXX]:
+
+# [com.distriqt.IDFA]: no description provided
+userTrackingUsageDescription=Allows us to deliver personalized ads for you. (required)
+Set [Allows us to deliver personalized ads for you.]:
+```
+
+
+
+## Build Types
+
+Build types expand upon the configuration parameters allowing you to create different versions of your app from a single project. 
+
+Using build types you can specify a different set of configuration parameters to be used for a build, for example, you may have a set of configuration values for development and production. 
+
+You specify the build type for `apm` to use by passing a `-build <type>` option to the command, eg to get the development configuration parameters:
+
+```
+apm -build development project config get
+```
+
+This applies to all commands that use or edit the project configuration parameters.
+
+This option must be supplied before the apm command, i.e. `apm <options> <command>`. Supplying this after the apm command will fail.
+
+
+
+### Configure build types
+
+To create a build type, simply specify the name as the `-build` parameter and set a configuration value.
+
+Eg:
+
+```
+apm -b development project config set apsEnvironment development
+```
+
+Results in the following build type in your project file:
+
+```json
+"configuration": {
+  "apsEnvironment": {
+      "name": "apsEnvironment",
+      "required": "true",
+      "value": "production"
+  },
+},
+"buildTypes": {
+  "development": {
+      "configuration": {
+          "apsEnvironment": "development"
+      }
+  }
+}
+```
+
+You can then verify the different configuration sets, the default:
+
+```
+apm project config get
+apsEnvironment=production
+```
+
+And the `development` build type:
+
+```
+apm -build development project config get
+apsEnvironment=development
+```
+
+You can then apply these configuration sets to an application descriptor, for example to generate the default application descriptor:
+
+```
+apm generate app-descriptor MyApp-app.xml
+```
+
+And to generate the development descriptor:
+
+```
+apm -build development generate app-descriptor MyApp-app-development.xml
+```
+
 
 
 
