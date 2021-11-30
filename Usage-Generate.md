@@ -63,6 +63,11 @@ You may wish to add in other configuration items, such as additional manifest en
 
 The generate command utilises an application template to inject the generated values into. By default this is the output destination file.
 
+>
+> Generally we advise against creating this file. Instead the output application descriptor should serve this purpose and makes more sense. 
+> This is only useful in the situation where you want to completely define the application descriptor in a location separate from the output. 
+>
+
 If you wish to provide a base application descriptor that will be used as the template for every call to `apm generate app-descriptor` you can create a file at the following location:
 
 ```
@@ -71,13 +76,14 @@ config
 |___ application-descriptor.xml
 ```
 
-This file if present will be used as the base template and any changes made in the output file will be overwritten. So if you create this file it is important that you update it when developing.
+This file if present will be used as the base template and **any changes made in the output file will be overwritten**. So if you create this file it is important that you update it when developing.
 
 > The order of precedence of these templates is as follows:
 >
 > - `config/application-descriptor.xml`;
 > - output path (either the command line parameter or the default `src/${filename}-app.xml`);
 > - built-in template (if neither of the above are present);
+
 
 #### Android
 
@@ -102,6 +108,15 @@ The `AndroidManifest.xml` file at this location will be merged with all the othe
 ```
 
 > Note: The file must have the correct manifest tag as above to be able to be processed correctly.
+
+To create this file call:
+
+```
+apm generate config android
+```
+
+An appropriate default android manifest will be created for you in the correct path.
+
 
 #### iOS
 
@@ -129,3 +144,17 @@ The `InfoAdditions.xml` and `Entitlements.xml` files at this location will be me
 ```
 
 > Note: The file must be in this plist format with the `plist` and `dict` nodes, as above, to be able to be processed correctly. This is the same format for `InfoAdditions.xml` and `Entitlements.xml`
+
+
+To create these files call:
+
+```
+apm generate config ios
+```
+
+An appropriate default info additions and entitlements files will be created for you in the correct paths.
+
+
+
+
+

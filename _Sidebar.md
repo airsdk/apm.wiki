@@ -48,6 +48,8 @@ Client
   - [[Generate|Usage-Generate]]
 
     - [[Application Descriptor|Usage-Generate#application-descriptor]]
+      - [[Advanced Android Config|Usage-Generate#android]]
+      - [[Advanced iOS Config|Usage-Generate#ios]]
 
 - [[Creating Packages|Usage-CreatingPackages]]
   - [[Creating|Usage-CreatingPackages#creating-a-package]]
