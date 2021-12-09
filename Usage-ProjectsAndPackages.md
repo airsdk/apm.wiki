@@ -441,6 +441,31 @@ com.distriqt.Core :: Required by another package - skipping uninstall
 ```
 
 
+#### Uninstall Update App Descriptor
+
+You may also wish to update a specific application descriptor at this point to remove the `extensionID` (if this package is an ANE).
+
+To do so pass the path to the application descriptor as a parameter to the uninstall command:
+
+```shell
+apm uninstall <package_identifier> <app_descriptor_path>
+```
+
+For example:
+
+```
+$ apm uninstall com.distriqt.IDFA src/MyApp-app.xml
+
+Uninstall package : com.distriqt.IDFA
+✓ Removed package : com.distriqt.IDFA
+✓ Updated app descriptor : src/Test-app.xml
+...
+```
+
+
+
+
+
 ### Outdated
 
 This command will check the registry to see if any updates are available for the packages you currently have installed. 
