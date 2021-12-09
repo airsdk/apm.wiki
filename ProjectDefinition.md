@@ -6,6 +6,7 @@ A project file defines an AIR application and it's dependencies.
 - version
 - dependencies
 - configuration variables to be inserted into dependencies
+- deploy options to specify locations for apm to deploy package files to
 
 This project file will be used to download dependencies for an application and construct the application descriptor.
 
@@ -37,7 +38,15 @@ A file(s) containing information about the project.
             "url": "https://airnativeextensions.com/repository", 
             "credentials" : { "username": "", "password": "" }
         }
-    ]
+    ],
+    "deployOptions": { 
+        "aneDir": "relative/path/to/ane/folder",
+        "swcDir": "relative/path/to/library/swc/folder",
+        "srcDir": "relative/path/to/library/src/folder",
+        "assetsDir": "relative/path/to/assets/folder",
+        "packageCacheDir": "relative/path/to/apm_packages/folder",
+        "configDir": "relative/path/to/config/folder",
+    }
 }
 ```
 
