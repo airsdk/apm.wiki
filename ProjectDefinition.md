@@ -20,7 +20,7 @@ A file(s) containing information about the project.
 
 ```json title="project.apm"
 {
-    "id": "com.application.id",
+    "identifier": "com.application.id",
     "name": "Example Application Project File",
     "version": "1.0",
     "configuration": {
@@ -46,7 +46,14 @@ A file(s) containing information about the project.
         "assetsDir": "relative/path/to/assets/folder",
         "packageCacheDir": "relative/path/to/apm_packages/folder",
         "configDir": "relative/path/to/config/folder",
-    }
+    },
+    "buildTypes": {
+        "buildTypeName": {
+            "configuration": {
+                "packageParam": "alternative_value"
+            }
+        }
+    },
 }
 ```
 

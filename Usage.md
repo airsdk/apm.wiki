@@ -21,6 +21,7 @@ apm search foo
 
 This performs the search command looking for the keyword "foo"
 
+
 ## Groups
 
 There are several major functionality groups of the commands:
@@ -30,6 +31,7 @@ There are several major functionality groups of the commands:
 - package: `search` and `install` packages;
 - package creation: `build` and `publish` packages;
 - air sdk: Providing the ability to query and download the AIR SDK;
+
 
 ### General
 

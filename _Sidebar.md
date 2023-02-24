@@ -33,7 +33,9 @@ Client
   - [[Project|Usage-ProjectsAndPackages#project]]
 
     - [[init|Usage-ProjectsAndPackages#initialise]]
+    - [[project parameters|Usage-ProjectsAndPackages#project-parameters]]
     - [[project config|Usage-ProjectsAndPackages#configuration]]
+    - [[build types|Usage-ProjectsAndPackages#build-types]]
 
   - [[Packages|Usage-ProjectsAndPackages#packages]]
 

@@ -37,6 +37,31 @@ Creates a project definition file, eg:
 }
 ```
 
+
+### Project Parameters
+
+You can manually edit the `project.apm` file to edit the fields as you require however there are a few commands that you can use to modify certain aspects. The values that can be edited through here can also be used within build configurations so you can specify a different identifier for each build type if you require.
+
+To change the main identifier:
+
+```shell
+apm project set identifier com.apm.test
+```
+
+You can list the project parameters by calling
+
+```shell
+apm project get
+```
+
+Supported parameters are:
+
+- `identifier`
+- `version`
+- `versionLabel`
+
+
+
 ### Configuration
 
 This command allows you to set and get parameters that are used for extensions when generating your application descriptor.
@@ -232,11 +257,16 @@ This option must be supplied before the apm command, i.e. `apm <options> <comman
 
 ### Configure build types
 
-To create a build type, simply specify the name as the `-build` parameter and set a configuration value.
+To create a build type, simply specify the name as the `-build` or `-b` parameter and set a project or configuration value.
 
-Eg:
+You can use build types for any of the support [project parameters](#project-parameters) or [configuration parameters](#configuration). 
+
+
+
+For example:
 
 ```
+apm -b development project set identifier com.apm.debug
 apm -b development project config set apsEnvironment development
 ```
 
@@ -252,6 +282,7 @@ Results in the following build type in your project file:
 },
 "buildTypes": {
   "development": {
+      "identifier": "com.apm.debug",
       "configuration": {
           "apsEnvironment": "development"
       }
@@ -288,9 +319,13 @@ apm -build development generate app-descriptor MyApp-app-development.xml
 
 
 
+
 ## Packages
 
-Packages are containers for AIR libraries, such as `swc`'s, `ane`'s and packaged source code. All these commands require a project definition file in the current directory.
+Packages are containers for AIR libraries, such as `swc`'s, `ane`'s and packaged source code. You can use `apm` to install and update packages in your project.  
+
+> All these commands require a project definition file in the current directory.
+
 
 
 ### List
@@ -366,7 +401,7 @@ As a last step in this process the packages will be extracted and "deployed". De
 
 For example, the following installs the `com.distriqt.IDFA` extension and you can see the `androidx.core` and `com.distriqt.Core` extensions being installed automatically:
 
-```
+```shell
 $ apm install com.distriqt.IDFA
 com.distriqt.IDFA@5.0.29
 androidx.core@1.5.0
@@ -396,14 +431,14 @@ apm install <package_identifier> <version>
 
 For example:
 
-```
-$ apm install com.distriqt.IDFA 5.0.28
+```shell
+apm install com.distriqt.IDFA 5.0.28
 ```
 
 The default is to install the latest version, and is the equivalent to:
 
-```
-$ apm install com.distriqt.IDFA latest
+```shell
+apm install com.distriqt.IDFA latest
 ```
 
 ### Uninstall
@@ -418,7 +453,7 @@ This process will go through and identify any dependencies (that aren't used by 
 
 For example:
 
-```
+```shell
 $ apm uninstall com.distriqt.IDFA
 Uninstall package : com.distriqt.IDFA
 ✓ Removed package : com.distriqt.IDFA
@@ -430,7 +465,7 @@ Uninstall package : com.distriqt.Core
 
 If one of these dependencies was required by another extension then we'd see something like the following:
 
-```
+```shell
 $ apm uninstall com.distriqt.IDFA
 Uninstall package : com.distriqt.IDFA
 ✓ Removed package : com.distriqt.IDFA
