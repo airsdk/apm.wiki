@@ -163,6 +163,14 @@ For example to accept patch releases to a dependency package you can specify the
 
 For more details on acceptable values for version ranges see the documentation on [[Versioning|Versioning]].
 
+You can also use `apm` to add the latest version of a dependency:
+
+```shell
+apm package add com.package.dependency.a
+```
+
+This will attempt to locate the package in the repository and determine the latest version.
+
 
 ## Configuration Parameters
 
@@ -203,6 +211,45 @@ You specify tags as an array of strings in the package json file, for example:
 ```json
 "tags": [ "advertising", "app-tracking-transparency", "identifier", "idfa" ]
 ```
+
+Or you can use `apm` in your package directory: 
+
+```shell
+apm package set tags advertising,app-tracking-transparency,identifier,idfa
+```
+
+
+## Platforms
+
+**Optional**
+
+You can specify the platforms that this package supports. By default a package is expected to support all platforms (even if it's via a default fallback library), however you can set a specific set of platforms that the package supports. This allows a user to only deploy this package to applications that are supporting the specific platform.
+
+You specify platforms as an array of strings in the package json file, for example:
+
+```json
+"platforms": ["android", "ios"]
+```
+
+Or you can use `apm` in your package directory: 
+
+```shell
+apm package set platforms android,ios
+```
+
+As an example, packages like the `androidx.*` packages, that are only required in android projects, will have this value set to `"platforms": ["android"]` and hence will only be deployed when Android is part of the developer's project.
+
+Supported platform names include:
+
+- `ios`
+- `android`
+- `macos`
+- `windows`
+- `linux`
+
+
+
+
 
 ## License
 
@@ -256,7 +303,17 @@ assets
 
 The assets folder will be deployed into the user's application directory and the user is instructed to add these directories to their builds in the IDE usage documentation.
 
-## Platforms
+Supported platform directory names:
+
+- `common`
+- `ios`
+- `android`
+- `macos`
+- `windows`
+
+
+
+## Platform Specific Additions
 
 **Optional**
 
@@ -276,6 +333,15 @@ platforms
 | |____AndroidManifest.xml
 |____windows
 ```
+
+Supported platform directory names:
+
+- `ios`
+- `android`
+- `macos`
+- `windows`
+
+
 
 ### Android
 

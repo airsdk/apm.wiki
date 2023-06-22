@@ -36,6 +36,7 @@ Client
     - [[project parameters|Usage-ProjectsAndPackages#project-parameters]]
     - [[project config|Usage-ProjectsAndPackages#configuration]]
     - [[build types|Usage-ProjectsAndPackages#build-types]]
+    - [[platforms|Usage-ProjectsAndPackages#platforms]]
 
   - [[Packages|Usage-ProjectsAndPackages#packages]]
 

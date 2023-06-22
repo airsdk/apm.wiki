@@ -42,11 +42,18 @@ Creates a project definition file, eg:
 
 You can manually edit the `project.apm` file to edit the fields as you require however there are a few commands that you can use to modify certain aspects. The values that can be edited through here can also be used within build configurations so you can specify a different identifier for each build type if you require.
 
-To change the main identifier:
 
-```shell
-apm project set identifier com.apm.test
-```
+Supported values are:
+
+- `identifier`
+- `filename`
+- `name`
+- `version`
+- `versionLabel`
+- `platforms` (see [platforms](#platforms) documentation for further information on this)
+
+
+#### Get 
 
 You can list the project parameters by calling
 
@@ -54,11 +61,30 @@ You can list the project parameters by calling
 apm project get
 ```
 
-Supported parameters are:
 
-- `identifier`
-- `version`
-- `versionLabel`
+#### Set 
+
+To change the main identifier:
+
+```shell
+apm project set identifier com.apm.test
+```
+
+#### Add
+
+To add a value to an array type (eg `platforms`) you can use the `add` command:
+
+
+```shell
+apm project add platforms macos
+```
+
+
+
+
+
+
+
 
 
 
@@ -317,6 +343,41 @@ apm -build development generate app-descriptor MyApp-app-development.xml
 ```
 
 
+
+
+## Platforms 
+
+You can limit your project to a series of platforms if you wish to limit apm to creating and deploying the extensions, libraries and assets that are required for your specific platforms. Packages that contain content specific to a platform (or platforms) will only be deployed if your application requires it. 
+
+By default, apm assumes your application supports all platforms. Generally this isn't an issue, even if you are only deploying to one platform, however if you do want to limit the assets and extensions added to your application this allows you to control that.
+
+To limit your application to specific platforms, set the `platforms` your project supports by adding them to your project:
+
+```shell
+apm project set platforms android,ios
+```
+
+or 
+
+```shell
+apm project add platforms android
+apm project add platforms ios
+```
+
+Now whenever any of the other commands are run, apm will only process the required platforms. 
+
+> 
+> Note
+>
+> If you are adding this to an existing project, you should delete the deployed `assets` and `ane` folders and run `apm install` again.
+>
+
+
+> 
+> Packages
+>
+> Only packages that support this option will be processed. If the package hasn't been updated to support this option then they will be assumed to be used on all platforms. So you may have to wait for a package to be updated to support platforms before this will have any direct affect.
+>
 
 
 
