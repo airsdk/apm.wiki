@@ -22,9 +22,26 @@ A file(s) containing information about the project.
 {
     "identifier": "com.application.id",
     "name": "Example Application Project File",
+    "filename": "APMTestApplication",
     "version": "1.0",
+    "versionLabel": "",
     "configuration": {
-        "packageParam": "12345678"
+        "packageParam": {
+            "name": "packageParam",
+            "required": "true",
+            "value": "1234567890",
+            "platforms": [ "ios", "android" ]
+        }
+    },
+    "platforms": [ "ios", "android" ],
+    "platformConfigurations": {
+        "android": {
+            "androidGradlePluginVersion": "8.9.3",
+            "gradleVersion": "9.2"
+        },
+        "ios": {
+            "deploymentTarget": "12.0"
+        }
     },
     "dependencies": [
         "com.package.example:1.0.0",

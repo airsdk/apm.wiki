@@ -76,9 +76,25 @@ A file(s) containing information about the library.
       "name": "paramName",
       "required": "true",
       "defaultValue": "someValue",
-      "description": "A description of the value, can contain links to documentation: https://docs.example.com/package/paramName"
+      "description": "A description of the value, can contain links to documentation: https://docs.example.com/package/paramName",
+      "platforms": [
+        "ios"
+      ]
     }
   ],
-  "tags": ["android", "ios"]
+  "tags": ["android", "ios"],
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "platformParameters": {
+    "android": {
+      "gradleVersion": "8.9",
+      "androidGradlePluginVersion": "8.7.3"
+    },
+    "ios": {
+      "deploymentTarget": "14.0"
+    }
+  }
 }
 ```

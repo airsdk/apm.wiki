@@ -184,15 +184,15 @@ If your extension requires any configuration variables (eg for manifest or info 
 These should be named exactly as you use them in the manifest/additions for correct substitution, **including case**. They can either be a simple string with the parameter name, or an object containing the parameter fields:
 
 ```json
-    "parameters": [
-        "packageParam",
-        {
-            "name": "otherRequiredParam",
-            "required": "true",
-            "defaultValue": "A default value for the param",
-            "description": "A description for the parameter displayed when the user asks for a description of a param"
-        }
-    ],
+"parameters": [
+    "packageParam",
+    {
+        "name": "otherRequiredParam",
+        "required": "true",
+        "defaultValue": "A default value for the param",
+        "description": "A description for the parameter displayed when the user asks for a description of a param"
+    }
+],
 ```
 
 We highly recommend providing a `defaultValue`, this is important to facilitate easy installation of a package without requiring the user to populate configuration values. Obviously certain values will require configuration such as service identifiers, however wherever possible you should provide functional default values.
@@ -200,6 +200,27 @@ We highly recommend providing a `defaultValue`, this is important to facilitate 
 If you specify the parameter is **required** then operations such as generating the application descriptor will fail if the parameter is not set. This is important for things like service identifiers.
 
 The `description` field is a description of the parameter. This will help your users correctly set the value for the parameter. You can include links to documentation or any information that will help a user understand the usage of the parameter. The descriptions are displayed with the `apm project config describe` command.
+
+### Platforms 
+
+You can specify the platforms that a parameter is required on if you require a platform specific parameter (eg if you have separate keys for android and ios). To do this each parameter can have a `platforms` property being an array of supported platform names:
+
+```json
+"parameters": [
+    {
+        "name": "androidSpecificParam",
+        "required": "true",
+        "platforms": [ "android" ]
+    },
+    {
+        "name": "iOSSpecificParam",
+        "required": "true",
+        "platforms": [ "ios" ]
+    },
+],
+```
+
+> Specifying the platforms a parameter is required for helps users when they are creating a platform specific application and stops apm from blocking actions where parameters are unknown. Eg a developer is creating an Android application and doesn't have a value for the `iOSSpecificParam`, flagging the parameter platforms will allow them to generate their app descriptor without having to enter dummy values.
 
 
 ## Tags
@@ -249,6 +270,46 @@ Supported platform names include:
 
 
 
+## Platform Parameters
+
+**Optional**
+
+There are some specific application parameters that may be required by your package. These values should correlate directly to a value in the application descriptor under the corresponding platform configuration, for example the Android build settings: `gradleVersion` and `androidGradlePluginVersion`. 
+
+`apm` generally treats these values as strings however it currently understands the following specific parameters:
+
+- Boolean values: 
+    - `containsVideo`
+    - `runtimeInBackgroundThread`
+    - `disableSensorAccess`
+    - `preventDeviceModelAccess`
+    - `webViewAllowFileAccess`
+    - `supportsAndroidTV`
+- Versions (treated numerically / semver):
+    - `minimumVersion`
+    - `deploymentTarget`
+    - `gradleVersion`
+    - `androidGradlePluginVersion`
+    - `androidBuildToolsVersion`
+    - `androidCompileSdkVersion`
+
+> 
+> When installing your package the following logic is applied to platform parameters: 
+> - **Boolean** values favour a true value when comparing
+> - **Version** values are treated numerically and higher versions are favoured
+> - **String** values are never overwritten so if a value exists it will remain
+>
+
+To add a platform parameter to your package add the `platformParameters` object as below:
+
+```json
+"platformParameters": {
+    "android": {
+        "gradleVersion": "8.9",
+        "androidGradlePluginVersion": "8.7.3"
+    }
+}
+```
 
 
 ## License

@@ -51,6 +51,7 @@ Supported values are:
 - `version`
 - `versionLabel`
 - `platforms` (see [platforms](#platforms) documentation for further information on this)
+- `[platform]/[platformParameterName]` (see [platform configurations](#platform-configurations) for details)
 
 
 #### Get 
@@ -115,7 +116,7 @@ userTrackingUsageDescription=Allows us to deliver personalized ads for you.
 
 You can retrieve a single parameter value using:
 
-```
+```shell
 apm project config get <param>
 ```
 
@@ -207,7 +208,7 @@ There are several additional uses of the `set` command which will walk you throu
 
 Firstly if you specify a parameter name **but no value**, the parameter description will be printed and you will be able to input a value for the parameter, eg:
 
-```
+```shell
 apm project config set photoLibraryAddUsageDescription
 
 # [com.distriqt.facebook.Core]: no description provided
@@ -219,7 +220,7 @@ You then type in a value and press enter to store the value. If you just press e
 
 If you specify a **package identifier** instead of a parameter name, then you will be presented each of the package configuration parameters and asked to enter a value for each.
 
-```
+```shell
 apm project config set com.distriqt.PushNotifications
 
 # [com.distriqt.PushNotifications]: no description provided
@@ -237,7 +238,7 @@ Set [false]:
 
 If you just call `apm project config set` (with no **parameter name or value**)then you will be presented all of the project configuration parameters and asked to enter a value for each.
 
-```
+```shell
 apm project config set
 
 # [com.distriqt.PushNotifications]: no description provided
@@ -271,7 +272,7 @@ Using build types you can specify a different set of configuration parameters to
 
 You specify the build type for `apm` to use by passing a `-build <type>` option to the command, eg to get the development configuration parameters:
 
-```
+```shell
 apm -build development project config get
 ```
 
@@ -291,7 +292,7 @@ You can use build types for any of the support [project parameters](#project-par
 
 For example:
 
-```
+```shell
 apm -b development project set identifier com.apm.debug
 apm -b development project config set apsEnvironment development
 ```
@@ -318,27 +319,27 @@ Results in the following build type in your project file:
 
 You can then verify the different configuration sets, the default:
 
-```
+```shell
 apm project config get
 apsEnvironment=production
 ```
 
 And the `development` build type:
 
-```
+```shell
 apm -build development project config get
 apsEnvironment=development
 ```
 
 You can then apply these configuration sets to an application descriptor, for example to generate the default application descriptor:
 
-```
+```shell
 apm generate app-descriptor MyApp-app.xml
 ```
 
 And to generate the development descriptor:
 
-```
+```shell
 apm -build development generate app-descriptor MyApp-app-development.xml
 ```
 
@@ -378,6 +379,61 @@ Now whenever any of the other commands are run, apm will only process the requir
 >
 > Only packages that support this option will be processed. If the package hasn't been updated to support this option then they will be assumed to be used on all platforms. So you may have to wait for a package to be updated to support platforms before this will have any direct affect.
 >
+
+
+## Platform Configurations
+
+You can set platform specific configuration parameters to configure specific application settings. 
+
+This includes parameters like the Android `gradleVersion` and similar platform specific parameters in your application descriptor.
+
+These values will be inserted into the appropiate section in your application descriptor. 
+
+For example, if you wish to set the `gradleVersion` for Android:
+
+```shell
+apm project set android/gradleVersion 8.9
+```
+
+When generating your application descriptor this will add the following entry to the `android` node:
+
+```xml
+  <android>
+    <gradleVersion>8.9</gradleVersion>
+  </android>
+```
+
+Packages may add these values into your project. You will see these values listed when printing your project, for example:
+
+```shell 
+apm project get 
+
+com.my.app@1.0.0 /Users/marchbold/apm-test-application
+identifier=com.my.app
+name=APM Test Application
+filename=APMTestApplication
+version=1.0.0
+versionLabel=
+platforms
+├──android
+└──ios
+platformConfigurations
+└──android
+  ├──androidGradlePluginVersion=8.9.3
+  └──gradleVersion=8.9
+└──ios
+  └──deploymentTarget=12.0
+
+configuration
+adMobAndroidApplicationId=ASDFASDF
+adMobIOSApplicationId=ASDFASDF
+photoLibraryAddUsageDescription=Access to photo library is required to save images.
+photoLibraryUsageDescription=Access to photo library is required to save images.
+userTrackingUsageDescription=Allows us to deliver personalized ads for you.
+
+dependencies
+└──com.distriqt.Share@8.1.0
+```
 
 
 
